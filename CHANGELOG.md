@@ -1,3 +1,10 @@
+## 2026-12-04 · 二次改名 `crab-pain`（SEO 优化）
+
+- 站长质疑 `one-crab-note` 不适合 SEO，选定 `crab-pain`：Pages 后缀 `/crab-pain/`，仓库 `dujeongil-galaxy/crab-pain`（GitHub API PATCH，旧名 301 重定向）。
+- 站内 105 处写死域名同步替换：四语页 canonical / og:url / og:image / twitter:image / sitemap link / hreflang / JSON-LD / 运行时 _ld、sitemap.xml、robots.txt、README、build/verify 脚本常量；本地 remote 同步。
+- 校验补 `one-crab-note` 回潮断言（pages/sitemap/robots/build/README）+ 4 组故障注入；`VERIFY OK 65 nodes / 2 attrs / 4 pages`、`SELF-TEST 47/47`。
+- 其他五站（哈韩 / 双修狗 / dating / 成都地铁 / ETC / 莆田）友链新增「螃蟹有痛觉吗？」指向新域名，均无旧域名残留。
+
 # CHANGELOG
 
 ## `1145792`（2026-12-04）

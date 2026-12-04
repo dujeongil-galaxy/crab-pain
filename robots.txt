@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dujeongil-galaxy.github.io/one-crab-note/sitemap.xml
+Sitemap: https://dujeongil-galaxy.github.io/crab-pain/sitemap.xml
 

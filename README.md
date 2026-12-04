@@ -10,10 +10,10 @@
 
 | 语言 | 地址 |
 | --- | --- |
-| 中文（唯一源文案） | https://dujeongil-galaxy.github.io/one-crab-note/ |
-| English | https://dujeongil-galaxy.github.io/one-crab-note/en/ |
-| 日本語 | https://dujeongil-galaxy.github.io/one-crab-note/ja/ |
-| 한국어 | https://dujeongil-galaxy.github.io/one-crab-note/ko/ |
+| 中文（唯一源文案） | https://dujeongil-galaxy.github.io/crab-pain/ |
+| English | https://dujeongil-galaxy.github.io/crab-pain/en/ |
+| 日本語 | https://dujeongil-galaxy.github.io/crab-pain/ja/ |
+| 한국어 | https://dujeongil-galaxy.github.io/crab-pain/ko/ |
 
 每页都是**完整翻译后的独立 HTML**，关掉 JavaScript 也能读；各有 `canonical`、`og:*`、四语 `hreflang`、本地化 JSON-LD，`sitemap.xml` 声明四语，`robots.txt` 指向它。
 

@@ -14,7 +14,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://dujeongil-galaxy.github.io/one-crab-note/';
+const SITE = 'https://dujeongil-galaxy.github.io/crab-pain/';
 const LANGS = ['en', 'ja', 'ko'];
 const HTML_LANG = { zh: 'zh-Hans', en: 'en', ja: 'ja', ko: 'ko' };
 const OG_LOCALE = { en: 'en_US', ja: 'ja_JP', ko: 'ko_KR' };
