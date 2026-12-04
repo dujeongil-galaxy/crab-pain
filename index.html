@@ -13,11 +13,16 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dujeongil-galaxy.github.io/pangxie-note/assets/cover.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" href="https://dujeongil-galaxy.github.io/pangxie-note/sitemap.xml">
 <link rel="alternate" hreflang="zh-Hans" href="https://dujeongil-galaxy.github.io/pangxie-note/">
 <link rel="alternate" hreflang="en" href="https://dujeongil-galaxy.github.io/pangxie-note/en/">
 <link rel="alternate" hreflang="ja" href="https://dujeongil-galaxy.github.io/pangxie-note/ja/">
 <link rel="alternate" hreflang="ko" href="https://dujeongil-galaxy.github.io/pangxie-note/ko/">
 <link rel="alternate" hreflang="x-default" href="https://dujeongil-galaxy.github.io/pangxie-note/">
+<script type="application/ld+json" data-site-ld>
+{"@context":"https://schema.org","@type":"Article","headline":"在它入锅之前 · 一份关于疼痛的观察笔记","description":"螃蟹有痛觉神经吗？一条关于人道杀蟹的抖音分享，和三个不得不面对的问题。","inLanguage":"zh-CN","url":"https://dujeongil-galaxy.github.io/pangxie-note/","keywords":"螃蟹,痛觉,伤害感受,人道屠宰,共情","mainEntityOfPage":{"@type":"WebPage","@id":"https://dujeongil-galaxy.github.io/pangxie-note/"}}
+</script>
 
 <style>
 :root{
@@ -252,18 +257,24 @@ html[lang="ja"] .quote-card blockquote,html[lang="ko"] .quote-card blockquote{li
   main{padding:0 24px;}
   section{padding:70px 0;}
   .hero-grid{grid-template-columns:1fr;gap:28px;}
-  .hero-art{order:-1;max-width:340px;margin:0 auto;}
+  .hero-art{order:0;max-width:300px;margin:0 auto;}
   .diagram-grid{grid-template-columns:1fr;}
   .sec-head{gap:18px;}
   .quote-card{padding:34px 24px 26px;}
   #nervePanel{min-height:0;}
   footer{padding:48px 22px 60px;}
 }
-.lang a{font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:var(--ink-faint);padding:5px 9px;border-bottom:1px solid transparent;text-decoration:none;transition:.25s;text-transform:none;}
+.lang a{font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:var(--ink-faint);padding:5px 9px;border-bottom:1px solid transparent;text-decoration:none;transition:.25s;text-transform:none;white-space:nowrap;}
 .lang a:hover{color:var(--ink-soft);}
-.lang a.on{color:var(--crab);border-bottom-color:var(--crab);}</style>
+.lang a.on{color:var(--crab);border-bottom-color:var(--crab);}
+@media (max-width:520px){
+  header{padding:16px 18px;align-items:flex-start;}
+  .h-note{display:none;}
+  .h-right{gap:0;}
+  .lang a{padding:4px 6px;font-size:10.5px;letter-spacing:.04em;}
+}</style>
 </head>
-<body>
+<body data-lang="zh">
 <div id="bar" style="width: 0%;"></div>
 <div class="wrap">
 
@@ -271,12 +282,12 @@ html[lang="ja"] .quote-card blockquote,html[lang="ko"] .quote-card blockquote{li
   <span class="h-left" data-i18n="h_left">观察笔记 · 关于疼痛</span>
   <div class="h-right">
     <span class="h-note" data-i18n="h_note">A NOTE ON EMPATHY — NO.02</span>
-    <div class="lang">
-        <a href="./" class="on">中文</a>
-        <a href="./en/">EN</a>
-        <a href="./ja/">日本語</a>
-        <a href="./ko/">한국어</a>
-      </div>
+    <nav class="lang" aria-label="Language / 语言">
+        <a data-lang-link="zh" href="./" lang="zh" class="on" aria-current="page">中文</a>
+        <a data-lang-link="en" href="./en/" lang="en">EN</a>
+        <a data-lang-link="ja" href="./ja/" lang="ja">日本語</a>
+        <a data-lang-link="ko" href="./ko/" lang="ko">한국어</a>
+      </nav>
   </div>
 </header>
 
@@ -296,7 +307,7 @@ html[lang="ja"] .quote-card blockquote,html[lang="ko"] .quote-card blockquote{li
       </div>
     </div>
     <figure class="hero-art">
-      <img src="assets/crab-ink.png" alt="手绘螃蟹线稿">
+      <picture><source type="image/webp" srcset="assets/crab-ink.webp"><img src="assets/crab-ink.png" alt="手绘螃蟹线稿" data-i18n-alt="hero_alt" decoding="async"></picture>
       <figcaption data-i18n="hero_fig">图 / 本站手绘</figcaption>
     </figure>
   </div>
@@ -307,7 +318,7 @@ html[lang="ja"] .quote-card blockquote,html[lang="ko"] .quote-card blockquote{li
   <div class="sec-head narrow">
     <div class="sec-num"><span>00</span></div>
     <div>
-      <p class="kicker">How this started</p>
+      <p class="kicker" data-i18n="kicker_00">缘起</p>
       <h2 data-i18n="s00_h2">缘起：一句被说破的常识</h2>
     </div>
   </div>
@@ -336,7 +347,7 @@ html[lang="ja"] .quote-card blockquote,html[lang="ko"] .quote-card blockquote{li
   <div class="sec-head narrow">
     <div class="sec-num"><span>01</span></div>
     <div>
-      <p class="kicker">It has no face</p>
+      <p class="kicker" data-i18n="kicker_01">没有脸，却有神经</p>
       <h2 data-i18n="s01_h2">它没有表情，<br>但它有神经</h2>
     </div>
   </div>
@@ -354,7 +365,7 @@ html[lang="ja"] .quote-card blockquote,html[lang="ko"] .quote-card blockquote{li
   <div class="sec-head narrow">
     <div class="sec-num"><span>02</span></div>
     <div>
-      <p class="kicker">Two centres</p>
+      <p class="kicker" data-i18n="kicker_02">两个中枢</p>
       <h2 data-i18n="s02_h2">两个点，<br>和一次更快的结束</h2>
     </div>
   </div>
@@ -369,7 +380,7 @@ html[lang="ja"] .quote-card blockquote,html[lang="ko"] .quote-card blockquote{li
       <p class="small" style="margin-bottom:16px;" data-i18n="s02_dlabel">示意图 · 点一下这两个点</p>
       <div class="diagram-grid">
         <div class="crab-stage" id="crabStage">
-          <img src="assets/crab-crop.png" alt="螃蟹的两个神经中枢示意图">
+          <picture><source type="image/webp" srcset="assets/crab-crop.webp"><img src="assets/crab-crop.png" alt="螃蟹的两个神经中枢示意图" data-i18n-alt="diagram_alt" loading="lazy" decoding="async"></picture>
           <button class="hotspot pulse" data-k="a" style="left:52%;top:32.5%" aria-label="A"></button>
           <button class="hotspot pulse" data-k="b" style="left:52.8%;top:54%" aria-label="B"></button>
           <div class="hs-legend">
@@ -377,7 +388,7 @@ html[lang="ja"] .quote-card blockquote,html[lang="ko"] .quote-card blockquote{li
             <button class="hs-chip" data-k="b"><i>B</i><span data-i18n="chip_b">尾部小孔</span></button>
           </div>
         </div>
-        <div id="nervePanel"><p class="hint">还没点。<br>这只螃蟹，现在还是完整的。</p></div>
+        <div id="nervePanel"><p class="hint" data-i18n="nerve_hint">还没点。<br>这只螃蟹，现在还是完整的。</p></div>
       </div>
     </div>
   </div>
@@ -394,7 +405,7 @@ html[lang="ja"] .quote-card blockquote,html[lang="ko"] .quote-card blockquote{li
   <div class="sec-head narrow">
     <div class="sec-num"><span>03</span></div>
     <div>
-      <p class="kicker">The law is slow</p>
+      <p class="kicker" data-i18n="kicker_03">法律总是慢的</p>
       <h2 data-i18n="s03_h2">有些地方，<br>已经把它写进了法</h2>
     </div>
   </div>
@@ -411,7 +422,7 @@ html[lang="ja"] .quote-card blockquote,html[lang="ko"] .quote-card blockquote{li
   <div class="sec-head narrow">
     <div class="sec-num"><span>04</span></div>
     <div>
-      <p class="kicker">The bill</p>
+      <p class="kicker" data-i18n="kicker_04">这笔税</p>
       <h2 data-i18n="s04_h2">共情，是奖赏<br>还是惩罚</h2>
     </div>
   </div>
@@ -439,7 +450,7 @@ html[lang="ja"] .quote-card blockquote,html[lang="ko"] .quote-card blockquote{li
 <!-- SMALL THING -->
 <section id="s05">
   <div class="narrow">
-    <p class="kicker">A small thing</p>
+    <p class="kicker" data-i18n="kicker_05">一件小事</p>
     <h2 style="margin-bottom:18px;" data-i18n="s05_h2">在它入锅之前，先停三秒</h2>
     <p class="lead" data-i18n="s05_lead">不必立刻改变什么。只要在下一次动手之前，多这三秒。</p>
     <div class="hold-box rise">
@@ -453,7 +464,7 @@ html[lang="ja"] .quote-card blockquote,html[lang="ko"] .quote-card blockquote{li
 </main>
 
 <footer>
-  <div class="foot-title">Sources &amp; Notes</div>
+  <div class="foot-title" data-i18n="foot_title">来源与说明</div>
   <div class="foot-grid">
     <div>
       <div><a href="https://v.douyin.com/_crAN8OEfns/" target="_blank" rel="noopener" data-i18n="foot_b1a">抖音 · 原视频 ↗</a></div>
@@ -479,8 +490,19 @@ const I18N = {
 zh:{
   _title:'在它入锅之前 · 一份关于疼痛的观察笔记',
   _desc:'螃蟹有痛觉神经吗？一条关于人道杀蟹的抖音分享，和三个不得不面对的问题。',
+  _ld:{inLanguage:'zh-CN',url:'https://dujeongil-galaxy.github.io/pangxie-note/',keywords:'螃蟹,痛觉,伤害感受,人道屠宰,共情',headline:'在它入锅之前 · 一份关于疼痛的观察笔记',description:'螃蟹有痛觉神经吗？一条关于人道杀蟹的抖音分享，和三个不得不面对的问题。'},
   h_left:'观察笔记 · 关于疼痛',
   h_note:'A NOTE ON EMPATHY — NO.02',
+  hero_alt:'手绘螃蟹线稿',
+  diagram_alt:'螃蟹的两个神经中枢示意图',
+  foot_title:'来源与说明',
+  kicker_00:'缘起',
+  kicker_01:'没有脸，却有神经',
+  kicker_02:'两个中枢',
+  kicker_03:'法律总是慢的',
+  kicker_04:'这笔税',
+  kicker_05:'一件小事',
+  hold_hold:'别松手',
   hero_eyebrow:'一条抖音分享，和三个不得不面对的问题',
   hero_h1:'在它被放进锅里<br>之前，<em>先看见它的疼</em>',
   hero_lead1:'不是因为水有多热。<br>是因为那一声——蟹脚刮过锅盖，一下，一下，慢慢变弱。',
@@ -551,8 +573,19 @@ zh:{
 en:{
   _title:'Before It Goes Into the Pot · Notes on Pain',
   _desc:'Do crabs feel pain? A Douyin video on humane slaughter, and three questions we would rather avoid.',
+  _ld:{inLanguage:'en',url:'https://dujeongil-galaxy.github.io/pangxie-note/en/',keywords:'crab pain,nociception,humane slaughter,empathy,crustacean sentience',headline:'Before It Goes Into the Pot · Notes on Pain',description:'Do crabs feel pain? A Douyin video on humane slaughter, and three questions we would rather avoid.'},
   h_left:'Field notes · on pain',
   h_note:'A NOTE ON EMPATHY — NO.02',
+  hero_alt:'Hand-drawn crab line art',
+  diagram_alt:'Diagram of the crab’s two nerve centres',
+  foot_title:'Sources & Notes',
+  kicker_00:'Where it began',
+  kicker_01:'No face, but nerves',
+  kicker_02:'Two centres',
+  kicker_03:'The law is slow',
+  kicker_04:'The bill',
+  kicker_05:'A small thing',
+  hold_hold:'Keep holding',
   hero_eyebrow:'One Douyin share, and three questions we would rather not face',
   hero_h1:'Before the pot,<br><em>see that it hurts</em>',
   hero_lead1:'Not because the water is so hot.<br>Because of that sound — a crab’s legs scraping the lid. Once. Again. Growing weaker.',
@@ -623,8 +656,19 @@ en:{
 ja:{
   _title:'鍋に入れる前に · 痛みについての観察ノート',
   _desc:'カニに痛覚はあるのか。人道的な殺し方をめぐる抖音の動画と、目を逸らせない三つの問い。',
+  _ld:{inLanguage:'ja',url:'https://dujeongil-galaxy.github.io/pangxie-note/ja/',keywords:'カニ 痛覚,侵害受容,人道的な殺し方,共感,甲殻類',headline:'鍋に入れる前に · 痛みについての観察ノート',description:'カニに痛覚はあるのか。人道的な殺し方をめぐる抖音の動画と、目を逸らせない三つの問い。'},
   h_left:'観察ノート · 痛みについて',
   h_note:'A NOTE ON EMPATHY — NO.02',
+  hero_alt:'カニの手描き線画',
+  diagram_alt:'カニの二つの神経中枢の図解',
+  foot_title:'出典と注記',
+  kicker_00:'はじまり',
+  kicker_01:'顔はない、神経はある',
+  kicker_02:'二つの中枢',
+  kicker_03:'法は遅い',
+  kicker_04:'その税',
+  kicker_05:'小さなこと',
+  hold_hold:'離さないで',
   hero_eyebrow:'一本の抖音動画と、目を逸らせない三つの問い',
   hero_h1:'鍋に入れられる前に、<br><em>その痛みを見ておく</em>',
   hero_lead1:'水がどれほど熱いか、ではない。<br>あの音だ——カニの脚が鍋蓋を引っかく音。一度、また一度、しだいに弱くなる。',
@@ -695,8 +739,19 @@ ja:{
 ko:{
   _title:'냄비에 들어가기 전 · 통증에 관한 관찰 노트',
   _desc:'게에게 통각이 있을까. 인간적인 도축을 다룬 더우인 영상과, 외면하고 싶은 세 가지 질문.',
+  _ld:{inLanguage:'ko',url:'https://dujeongil-galaxy.github.io/pangxie-note/ko/',keywords:'게 통각,침해수용,인간적인 도축,공감,갑각류 감각',headline:'냄비에 들어가기 전 · 통증에 관한 관찰 노트',description:'게에게 통각이 있을까. 인간적인 도축을 다룬 더우인 영상과, 외면하고 싶은 세 가지 질문.'},
   h_left:'관찰 노트 · 통증에 대하여',
   h_note:'A NOTE ON EMPATHY — NO.02',
+  hero_alt:'게의 손그림 선화',
+  diagram_alt:'게의 두 신경 중추 도해',
+  foot_title:'출처와 설명',
+  kicker_00:'기원',
+  kicker_01:'얼굴은 없지만 신경은 있다',
+  kicker_02:'두 개의 중추',
+  kicker_03:'법은 느리다',
+  kicker_04:'그 세금',
+  kicker_05:'작은 일',
+  hold_hold:'놓지 마세요',
   hero_eyebrow:'한 편의 더우인 공유와, 외면하고 싶은 세 가지 질문',
   hero_h1:'냄비에 들어가기 전에,<br><em>그 통증을 먼저 보기</em>',
   hero_lead1:'물이 얼마나 뜨거운지의 문제가 아니다.<br>그 소리다 — 게의 다리가 냄비 뚜껑을 긁는 소리. 한 번, 또 한 번, 점점 약해진다.',
@@ -792,7 +847,12 @@ function applyLang(lang){
     const k = n.dataset.i18n;
     if(d[k] != null) n.innerHTML = d[k];
   });
+  document.querySelectorAll('[data-i18n-alt]').forEach(n=>{
+    const v = d[n.dataset.i18nAlt];
+    if(v != null) n.setAttribute('alt', v);
+  });
   document.documentElement.lang = curLang === 'zh' ? 'zh-CN' : curLang;
+  document.body.setAttribute('data-lang', curLang);
   document.title = d._title;
   const m = document.querySelector('meta[name="description"]');
   if(m) m.setAttribute('content', d._desc);
@@ -811,27 +871,11 @@ function applyLang(lang){
     hb.innerHTML = d.hold_btn; hc.textContent = d.hold_cap;
     hb.style.setProperty('--p', 0);
   }
-  try{ localStorage.setItem('px-lang', curLang); }catch(e){}
 }
 
-(document.getElementById('lang')||{addEventListener(){}}).addEventListener('click', e=>{
-  const b = e.target.closest('button'); if(!b) return;
-  applyLang(b.dataset.lang);
-  document.querySelectorAll('.hold-result').forEach(el=>{ if(holdDone) el.classList.add('show'); });
-});
-
-/* 初始语言 */
-(function initLang(){
-  let saved = null;
-  try{ saved = localStorage.getItem('px-lang'); }catch(e){}
-  const q = new URLSearchParams(location.search).get('lang');
-  const nav = (navigator.language || '').toLowerCase();
-  let guess = 'zh';
-  if(nav.startsWith('ko')) guess = 'ko';
-  else if(nav.startsWith('ja')) guess = 'ja';
-  else if(nav.startsWith('en')) guess = 'en';
-  applyLang('zh');
-})();
+/* 初始语言：四种语言各有独立静态页，中文源页固定中文。
+   构建脚本会把这一行换成对应语言，避免运行时把译文覆盖回中文。 */
+(function initLang(){ applyLang('zh'); })();
 
 /* ============ 阅读进度 ============ */
 const bar = document.getElementById('bar');
@@ -892,7 +936,7 @@ function start(e){
   if(holdDone) return;
   e.preventDefault();
   t0 = performance.now(); btn.classList.add('holding');
-  cap.textContent = curLang === 'zh' ? '别松手' : (curLang === 'en' ? 'Keep holding' : curLang === 'ja' ? '離さないで' : '놓지 마세요');
+  cap.textContent = I18N[curLang].hold_hold;
   raf = requestAnimationFrame(tick);
 }
 function stop(){

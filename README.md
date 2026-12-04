@@ -1,84 +1,66 @@
 # 在它入锅之前 · pangxie-note
 
-> 一条 38 秒的抖音分享，和三个我们不太愿意面对的问题：
-> 它到底有没有痛觉？能不能死得快一点？共情到底是奖赏还是惩罚。
+> 一条 38 秒的抖音分享，和三个我们不太愿意面对的问题：它到底有没有痛觉？能不能死得快一点？共情到底是奖赏还是惩罚。
 
 一份关于甲壳类动物疼痛的观察笔记，四语静态站点。不是科普定论，也不是劝人吃素——只是把厨房噪音盖住的那件事，重新放回耳朵里。
 
-[![站点封面](assets/cover.png)](https://dujeongil-galaxy.github.io/pangxie-note/)
+## 四语入口
 
-![静态](https://img.shields.io/badge/static-HTML%20%C2%B7%20no%20build-d9622d?style=flat-square)
-![四语](https://img.shields.io/badge/languages-zh%20%C2%B7%20en%20%C2%B7%20ja%20%C2%B7%20ko-d9622d?style=flat-square)
-![托管](https://img.shields.io/badge/hosted-GitHub%20Pages-d9622d?style=flat-square)
+| 语言 | 地址 |
+| --- | --- |
+| 中文（唯一源文案） | https://dujeongil-galaxy.github.io/pangxie-note/ |
+| English | https://dujeongil-galaxy.github.io/pangxie-note/en/ |
+| 日本語 | https://dujeongil-galaxy.github.io/pangxie-note/ja/ |
+| 한국어 | https://dujeongil-galaxy.github.io/pangxie-note/ko/ |
 
-## 语言
+每页都是**完整翻译后的独立 HTML**，关掉 JavaScript 也能读；各有 `canonical`、`og:*`、四语 `hreflang`、本地化 JSON-LD，`sitemap.xml` 声明四语，`robots.txt` 指向它。
 
-| 语言 | 地址 | hreflang |
-| --- | --- | --- |
-| 中文 | https://dujeongil-galaxy.github.io/pangxie-note/ | `zh-Hans`（x-default） |
-| English | https://dujeongil-galaxy.github.io/pangxie-note/en/ | `en` |
-| 日本語 | https://dujeongil-galaxy.github.io/pangxie-note/ja/ | `ja` |
-| 한국어 | https://dujeongil-galaxy.github.io/pangxie-note/ko/ | `ko` |
-
-四页互为 `hreflang` 交叉声明，各页自带 `canonical`、`og:*` 与 `twitter:card`；`sitemap.xml` 同时声明四语，`robots.txt` 指向它。
-
-## 目录
+## 文件结构
 
 ```
-.
-├── index.html            # 站点源码（唯一真相源，含 zh/en/ja/ko 词典与交互）
-├── README.md
-├── assets/
-│   ├── crab-ink.png      # 手绘螃蟹线稿（Hero）
-│   ├── crab-crop.png     # 裁切版，02 节示意图底图
-│   └── cover.png         # 1200×630 封面，兼作 og:image
-├── sitemap.xml
-├── robots.txt
-├── .nojekyll
-├── en/  ja/  ko/         # 三个语言子页（同结构）
-└── assets/               # 子目录页由 ../assets/ 引用
+index.html                     唯一中文源文案 + 四语词典（data-i18n / data-i18n-alt）
+en/ ja/ ko/index.html          脚本生成，勿手改
+assets/crab-ink.png|.webp       Hero 手绘线稿（WebP 优先，PNG 兜底）
+assets/crab-crop.png|.webp      02 节示意图
+assets/cover.png               1200×630 社交封面（保持 PNG）
+favicon.svg                    站点图标
+scripts/build-i18n.mjs         从 index.html 生成三张语言页
+scripts/verify-i18n.mjs        四语一致性 / SEO / 图片 / 交互钩子校验 + 36 组故障注入
+.githooks/pre-commit,pre-push  提交与推送前强制跑校验
+CHANGELOG.md / PITFALLS.md     改动记账与踩坑记录
 ```
 
-## 内容结构
+## 改文案之后
 
-| 节 | 标题 | 说的是什么 |
-| --- | --- | --- |
-| — | Hero | 不是因为水有多热，是因为那一声 |
-| `00` | 缘起 | 那条抖音分享、它的四个话题标签 |
-| `01` | 它没有表情，但它有神经 | 伤害感受（nociception）与学界争议 |
-| `02` | 两个点，和一次更快的结束 | 头甲浅凹 / 尾部小孔，点满两处图会淡出 |
-| `03` | 有些地方，已经把它写进了法 | 瑞士、新西兰的立法 |
-| `04` | 共情，是奖赏还是惩罚 | 二选一互动 |
-| — | 收尾 | 长按三秒圆环 |
+中文只改 `index.html`（正文与四语词典都在里面），**不要直接编辑 `en/`、`ja/`、`ko/`**：
 
-## 怎么改
-
-站点是单文件 + 构建脚本，没有 npm、没有框架。
-
-```powershell
-# 1. 改文案 / 改设计：编辑 index.html（四语文案都在其中的 I18N 词典里）
-# 2. 重新生成四个静态页
-pwsh -File build.ps1
-# 3. 发布
-cd dist
-git add -A; git commit -m "update"; git push
+```bash
+node scripts/build-i18n.mjs     # 重新生成三张语言页
+node scripts/verify-i18n.mjs    # 校验；必须 VERIFY OK 且 36/36 故障注入全被判红
 ```
 
-`build.ps1` 的流程：Edge 无头渲染 `index.html?lang=xx` → 取回填好文案的 DOM → 把语言按钮换成静态链接、锁定本页语言、补 `canonical` / `hreflang` / `og` → 输出到 `dist/`。换域名只改脚本里的 `$siteBase` 一行。
+校验覆盖：65 个 `data-i18n` 节点 / 2 个图片 alt 在四语齐全且与源页逐字一致；生成页的 `html lang`、`body data-lang`、标题、描述、`canonical`、`og:locale`、JSON-LD 语言与关键词、语言链接相对路径；WebP 源 + PNG 兜底 + 实际文件存在；热区、投票、长按三秒等交互钩子；`sitemap.xml` 四语入口与 `robots.txt`。故障注入会故意改坏词典、节点、语言、元数据、图片路径、钩子、存储禁令，确认每条断言真的会判红。
 
-## 一点技术说明
+本机一次性设置钩子（校验不过不允许提交或推送）：
 
-- 纸感来自内联 SVG `feTurbulence` 噪点，不依赖任何外部图片或字体 CDN。
-- 手绘线稿以 `mix-blend-mode: multiply` 叠在纸面上，白底自动融进纸色。
-- 示意图的两个热点按百分比定位，点击状态由 `hitSet` 维护，切语言不会丢。
-- 字号、字族按语言分别调过：英文 Georgia、日文 `word-break: auto-phrase`、韩文 `word-break: keep-all`。
+```bash
+git config core.hooksPath .githooks
+git config --local user.email "dujeongil-galaxy@users.noreply.github.com"
+```
 
-## 来源与说明
+## 本地预览
 
-正文事实（活蒸时意识清醒、两个神经中枢的位置与处理方式、瑞士与新西兰立法）转述自那条抖音视频的旁白，画面与文字仅作引用；学界对甲壳类的痛觉体验仍有争议，本页不宣称定论，也不构成任何饲养、烹饪或法律建议。
+```bash
+python -m http.server 8000
+# http://localhost:8000/  ·  /en/  ·  /ja/  ·  /ko/
+```
 
-原视频：<https://v.douyin.com/_crAN8OEfns/>
+无框架、无第三方库、无网络请求、无 localStorage、无埋点。图片为本地 WebP + PNG 双源；线稿以 `mix-blend-mode: multiply` 融进纸面，纸感来自内联 SVG 噪点。
 
-## 许可
+## 内容边界
 
-页面文字与排版：署名—非商业使用（CC BY-NC 4.0）。配图为为本页手绘，转载图片请一并注明来源。
+正文事实转述自[原视频](https://v.douyin.com/_crAN8OEfns/)旁白；学界对甲壳类是否体验「痛」仍有争议，本页不宣称定论，也不构成饲养、烹饪或法律建议。画面与旁白归属视频账号「娱姐木婉清」，本页文字为原创整理与评论。
+
+## 记账
+
+改动与提交号见 [CHANGELOG.md](./CHANGELOG.md)，踩坑见 [PITFALLS.md](./PITFALLS.md)。当前工作区基于 `8c498d5` 完善工程化，尚未提交、未推送。

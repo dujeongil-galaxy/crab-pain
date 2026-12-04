@@ -1,0 +1,5 @@
+#!/bin/sh
+# 提交前必须全绿；校验不通过直接拦下。
+set -e
+echo "[pre-commit] node scripts/verify-i18n.mjs"
+node scripts/verify-i18n.mjs

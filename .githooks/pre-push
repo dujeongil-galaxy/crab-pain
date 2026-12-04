@@ -1,0 +1,5 @@
+#!/bin/sh
+# 推送前再验一次：不能推完再补验。
+set -e
+echo "[pre-push] node scripts/verify-i18n.mjs"
+node scripts/verify-i18n.mjs
