@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在它入锅之前 · 一份关于疼痛的观察笔记</title>
+<meta name="description" content="螃蟹有痛觉神经吗？一条关于人道杀蟹的抖音分享，和三个不得不面对的问题。">
+<link rel="canonical" href="https://dujeongil-galaxy.github.io/pangxie-note/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dujeongil-galaxy.github.io/pangxie-note/">
+<meta property="og:locale" content="zh_CN">
+<link rel="alternate" hreflang="zh-Hans" href="https://dujeongil-galaxy.github.io/pangxie-note/">
+<link rel="alternate" hreflang="en" href="https://dujeongil-galaxy.github.io/pangxie-note/en/">
+<link rel="alternate" hreflang="ja" href="https://dujeongil-galaxy.github.io/pangxie-note/ja/">
+<link rel="alternate" hreflang="ko" href="https://dujeongil-galaxy.github.io/pangxie-note/ko/">
+<link rel="alternate" hreflang="x-default" href="https://dujeongil-galaxy.github.io/pangxie-note/">
+
+<style>
+:root{
+  --paper:#f3eee3;
+  --paper-2:#ebe3d3;
+  --ink:#25211c;
+  --ink-soft:#5d564b;
+  --ink-faint:#8f8779;
+  --crab:#bf4f2c;
+  --crab-soft:#d98a6c;
+  --sea:#41574c;
+  --rule:rgba(37,33,28,.13);
+  --serif:"Noto Serif SC","Source Han Serif SC","Noto Serif JP","Yu Mincho","Noto Serif KR","Songti SC",serif;
+  --sans:"Noto Sans SC","MiSans","Yu Gothic","Noto Sans KR","Microsoft YaHei",sans-serif;
+  --kai:"楷体",KaiTi,"Noto Serif SC",serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background-color:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  opacity:.28;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>");
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% 0%,rgba(255,252,244,.55),transparent 60%),
+             radial-gradient(90% 60% at 100% 100%,rgba(191,79,44,.05),transparent 70%);
+}
+.wrap{position:relative;z-index:1;}
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--crab);z-index:99;opacity:.85;}
+header{
+  display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;
+  padding:24px 42px;border-bottom:1px solid var(--rule);
+  font-family:var(--sans);font-size:10.5px;letter-spacing:.26em;
+  color:var(--ink-faint);text-transform:uppercase;
+}
+header .h-left{letter-spacing:.16em;text-transform:none;}
+.h-right{display:flex;align-items:center;gap:26px;}
+.h-note{letter-spacing:.26em;}
+.lang{display:flex;align-items:center;gap:1px;}
+.lang button{
+  background:transparent;border:0;cursor:pointer;font-family:var(--sans);
+  font-size:11px;letter-spacing:.1em;color:var(--ink-faint);
+  padding:5px 9px;border-bottom:1px solid transparent;transition:.25s;
+  text-transform:none;
+}
+.lang button:hover{color:var(--ink-soft);}
+.lang button.on{color:var(--crab);border-bottom-color:var(--crab);}
+main{max-width:1180px;margin:0 auto;padding:0 42px;}
+.narrow{max-width:680px;margin:0 auto;}
+section{padding:92px 0;border-bottom:1px solid var(--rule);position:relative;}
+section:last-of-type{border-bottom:0;}
+.eyebrow{
+  font-family:var(--sans);font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--crab);margin:0 0 26px;
+}
+.kicker{
+  font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--ink-faint);
+  margin:0 0 14px;text-transform:uppercase;
+}
+h1,h2,h3{font-weight:500;margin:0;letter-spacing:.02em;}
+h1{font-size:clamp(32px,5.1vw,58px);line-height:1.32;}
+h1 em,h2 em{font-style:normal;color:var(--crab);}
+h2{font-size:clamp(25px,3.3vw,37px);line-height:1.5;}
+h3{font-size:20px;line-height:1.6;}
+p{margin:0 0 1.2em;}
+a{color:inherit;}
+.lead{font-size:18px;color:var(--ink-soft);}
+.small{font-family:var(--sans);font-size:12.5px;line-height:2;color:var(--ink-faint);letter-spacing:.04em;}
+.hero{padding:92px 0 78px;border-bottom:1px solid var(--rule);position:relative;}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;}
+.hero-art{position:relative;}
+.hero-art img{
+  width:100%;display:block;opacity:.92;
+  filter:contrast(1.05);
+  mix-blend-mode:multiply;
+  animation:float 9s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-.4deg);}50%{transform:translateY(-9px) rotate(.5deg);}}
+.hero-art figcaption{
+  font-family:var(--sans);font-size:11px;letter-spacing:.18em;color:var(--ink-faint);
+  margin-top:10px;text-align:right;
+}
+.hero-links{display:flex;gap:34px;flex-wrap:wrap;margin-top:38px;font-family:var(--sans);font-size:12.5px;letter-spacing:.1em;}
+.hero-links a{
+  text-decoration:none;color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:4px;
+  transition:.3s;
+}
+.hero-links a:hover{color:var(--crab);border-color:var(--crab);}
+.sec-head{
+  display:flex;gap:34px;align-items:flex-start;margin-bottom:40px;
+  border-top:2px solid var(--crab);padding-top:20px;
+}
+.sec-num{
+  font-family:var(--sans);font-size:13px;letter-spacing:.2em;color:var(--crab);
+  flex:0 0 52px;
+}
+.sec-num span{display:block;}
+.sec-head .kicker{margin-top:2px;}
+.quote-card{
+  background:linear-gradient(180deg,#faf6ec,#f5eee0);
+  border:1px solid var(--rule);padding:44px 40px 34px;position:relative;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 18px 40px -30px rgba(37,33,28,.4);
+}
+.quote-card .mark{
+  position:absolute;top:6px;left:20px;font-size:64px;color:var(--crab-soft);opacity:.5;
+  font-family:var(--kai);line-height:1;
+}
+.quote-card blockquote{
+  margin:0;font-size:clamp(19px,2.5vw,26px);line-height:1.7;color:var(--ink);
+}
+.tags{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0 0;font-family:var(--sans);font-size:12px;color:var(--ink-faint);letter-spacing:.06em;}
+.tags span{color:var(--sea);}
+.tag-row{margin-top:26px;padding-top:20px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.tag-row a{
+  font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:var(--crab);text-decoration:none;
+  border-bottom:1px solid rgba(191,79,44,.35);padding-bottom:3px;
+}
+.tag-row a:hover{border-color:var(--crab);}
+.marginnote{
+  font-family:var(--kai);font-size:16px;line-height:1.9;color:var(--ink-faint);
+  border-left:2px solid var(--crab-soft);padding-left:18px;margin:34px 0 0;
+}
+.diagram{
+  margin:44px 0 0;background:#faf6ec;border:1px solid var(--rule);padding:30px 26px 26px;
+}
+.diagram-grid{display:grid;grid-template-columns:1.16fr .84fr;gap:26px;align-items:center;}
+.crab-stage{position:relative;transition:.6s;}
+.crab-stage img{width:100%;display:block;mix-blend-mode:multiply;opacity:.95;}
+.crab-stage.off img{opacity:.5;}
+.hotspot{
+  position:absolute;width:26px;height:26px;padding:0;border-radius:50%;
+  transform:translate(-50%,-50%);background:transparent;border:1.5px solid var(--crab);
+  cursor:pointer;transition:.35s;
+}
+.hotspot::after{
+  content:"";position:absolute;inset:8px;border-radius:50%;background:var(--crab);
+  opacity:.5;transition:.35s;
+}
+.hotspot:hover::after{opacity:.9;}
+.hotspot.on{border-width:2px;}
+.hotspot.on::after{inset:6px;opacity:1;}
+.hotspot.pulse{animation:pulse 2.6s ease-in-out infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(191,79,44,.28);}50%{box-shadow:0 0 0 9px rgba(191,79,44,0);}}
+.hs-legend{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
+.hs-chip{
+  display:inline-flex;align-items:center;gap:8px;background:transparent;
+  border:1px solid var(--rule);padding:6px 13px;font-family:var(--sans);
+  font-size:12px;letter-spacing:.06em;color:var(--ink-soft);cursor:pointer;transition:.3s;
+}
+.hs-chip i{font-style:normal;color:var(--crab);letter-spacing:.12em;}
+.hs-chip.on{border-color:var(--crab);color:var(--ink);background:rgba(191,79,44,.06);}
+#nervePanel{font-family:var(--sans);font-size:14px;line-height:2.05;color:var(--ink-soft);min-height:120px;}
+#nervePanel strong{font-family:var(--serif);font-size:17px;color:var(--ink);display:block;margin-bottom:10px;font-weight:500;letter-spacing:.04em;}
+#nervePanel p{margin:0;}
+#nervePanel .hint{color:var(--ink-faint);font-size:13px;letter-spacing:.06em;line-height:2.1;}
+#nervePanel em{font-style:normal;color:var(--crab);}
+.vote{display:flex;gap:16px;margin:34px 0 0;flex-wrap:wrap;}
+.vote button{
+  font-family:var(--sans);font-size:14px;letter-spacing:.1em;color:var(--ink);
+  background:transparent;border:1px solid var(--rule);padding:15px 28px;cursor:pointer;
+  transition:.35s;position:relative;
+}
+.vote button:hover{border-color:var(--crab);color:var(--crab);}
+.vote button.pick{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.reveal-block{max-height:0;overflow:hidden;transition:max-height .8s cubic-bezier(.2,.7,.2,1),opacity .6s;opacity:0;}
+.reveal-block.open{max-height:520px;opacity:1;}
+.reveal-block p{margin:26px 0 0;font-size:17px;line-height:2;color:var(--ink-soft);}
+.reveal-block p strong{color:var(--ink);font-weight:500;}
+.hold-box{
+  margin:46px 0 0;border:1px solid var(--rule);background:#faf6ec;
+  padding:44px 30px;text-align:center;
+}
+.hold-btn{
+  --p:0;
+  width:150px;height:150px;border-radius:50%;border:1px solid var(--rule);background:transparent;
+  cursor:pointer;position:relative;display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:17px;color:var(--ink);letter-spacing:.1em;
+  transition:.3s;touch-action:none;user-select:none;
+}
+.hold-btn::before{
+  content:"";position:absolute;inset:-1px;border-radius:50%;
+  background:conic-gradient(var(--crab) calc(var(--p)*1%),transparent 0);
+  mask:radial-gradient(circle,transparent 62%,#000 63%);
+  -webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);
+}
+.hold-btn::after{
+  content:"";position:absolute;inset:0;border-radius:50%;background:rgba(191,79,44,.06);opacity:0;transition:.45s;
+}
+.hold-btn.holding::after{opacity:1;}
+.hold-btn.done{border-color:var(--crab);color:var(--crab);}
+.hold-caption{margin:26px 0 0;font-family:var(--sans);font-size:12.5px;letter-spacing:.12em;color:var(--ink-faint);}
+.hold-result{margin:30px auto 0;text-align:center;max-width:560px;font-size:16.5px;line-height:2;color:var(--ink-soft);opacity:0;transition:.9s;transform:translateY(8px);}
+.hold-result.show{opacity:1;transform:none;}
+.hold-result em{font-style:normal;color:var(--crab);}
+footer{padding:64px 42px 80px;border-top:1px solid var(--rule);}
+.foot-title{font-family:var(--sans);font-size:10.5px;letter-spacing:.3em;color:var(--ink-faint);text-transform:uppercase;margin-bottom:22px;}
+.foot-grid{display:flex;gap:56px;flex-wrap:wrap;font-family:var(--sans);font-size:12.5px;line-height:2.1;color:var(--ink-faint);}
+.foot-grid a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule);}
+.foot-grid a:hover{color:var(--crab);border-color:var(--crab);}
+.rise{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1);}
+.rise.in{opacity:1;transform:none;}
+/* 各语言的排版微调 */
+html[lang="en"]{
+  --serif:Georgia,"Times New Roman","Noto Serif",serif;
+  --sans:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+html[lang="en"] body{line-height:1.85;}
+html[lang="en"] h1,h2,h3{letter-spacing:0;}
+html[lang="en"] .quote-card blockquote{line-height:1.55;}
+html[lang="ja"] body{word-break:auto-phrase;line-break:strict;}
+html[lang="ko"] body{word-break:keep-all;}
+html[lang="en"] .marginnote{font-family:var(--serif);font-style:italic;font-size:15.5px;}
+html[lang="ja"] .marginnote,html[lang="ko"] .marginnote{font-family:var(--serif);}
+/* ja/ko 的缓冲 */
+html[lang="ja"] .quote-card blockquote,html[lang="ko"] .quote-card blockquote{line-height:1.75;}
+@media (max-width:900px){
+  header{padding:18px 22px;font-size:9.5px;letter-spacing:.16em;gap:12px;}
+  .h-right{gap:14px;}
+  .lang button{font-size:10.5px;padding:4px 6px;}
+  main{padding:0 24px;}
+  section{padding:70px 0;}
+  .hero-grid{grid-template-columns:1fr;gap:28px;}
+  .hero-art{order:-1;max-width:340px;margin:0 auto;}
+  .diagram-grid{grid-template-columns:1fr;}
+  .sec-head{gap:18px;}
+  .quote-card{padding:34px 24px 26px;}
+  #nervePanel{min-height:0;}
+  footer{padding:48px 22px 60px;}
+}
+.lang a{font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:var(--ink-faint);padding:5px 9px;border-bottom:1px solid transparent;text-decoration:none;transition:.25s;text-transform:none;}
+.lang a:hover{color:var(--ink-soft);}
+.lang a.on{color:var(--crab);border-bottom-color:var(--crab);}</style>
+</head>
+<body>
+<div id="bar" style="width: 0%;"></div>
+<div class="wrap">
+
+<header>
+  <span class="h-left" data-i18n="h_left">观察笔记 · 关于疼痛</span>
+  <div class="h-right">
+    <span class="h-note" data-i18n="h_note">A NOTE ON EMPATHY — NO.02</span>
+    <div class="lang">
+        <a href="./" class="on">中文</a>
+        <a href="./en/">EN</a>
+        <a href="./ja/">日本語</a>
+        <a href="./ko/">한국어</a>
+      </div>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow" data-i18n="hero_eyebrow">一条抖音分享，和三个不得不面对的问题</p>
+      <h1 data-i18n="hero_h1">在它被放进锅里<br>之前，<em>先看见它的疼</em></h1>
+      <p class="lead" style="margin-top:34px;" data-i18n="hero_lead1">不是因为水有多热。<br>是因为那一声——蟹脚刮过锅盖，一下，一下，慢慢变弱。</p>
+      <p class="lead" data-i18n="hero_lead2">然后我们才被告知：它不是不知道疼，<br>它只是不会喊。</p>
+      <div class="hero-links">
+        <a href="#s00" data-i18n="hero_link1">先看那条分享 ↓</a>
+        <a href="#s01" data-i18n="hero_link2">从第一件事读起 ↓</a>
+      </div>
+    </div>
+    <figure class="hero-art">
+      <img src="assets/crab-ink.png" alt="手绘螃蟹线稿">
+      <figcaption data-i18n="hero_fig">图 / 本站手绘</figcaption>
+    </figure>
+  </div>
+</div>
+
+<!-- 00 -->
+<section id="s00">
+  <div class="sec-head narrow">
+    <div class="sec-num"><span>00</span></div>
+    <div>
+      <p class="kicker">How this started</p>
+      <h2 data-i18n="s00_h2">缘起：一句被说破的常识</h2>
+    </div>
+  </div>
+
+  <div class="narrow">
+    <div class="quote-card rise">
+      <span class="mark">“</span>
+      <blockquote data-i18n="s00_quote">原来螃蟹，是有痛觉神经的。</blockquote>
+      <div class="tags" data-i18n="s00_tags"><span>#螃蟹</span><span>#人道主义</span><span>#万万没想到</span><span>#善良</span></div>
+      <div class="tag-row">
+        <span class="small" data-i18n="s00_size">一条 38 秒的厨房视频</span>
+        <a href="https://v.douyin.com/_crAN8OEfns/" target="_blank" rel="noopener">v.douyin.com/_crAN8OEfns ↗</a>
+      </div>
+    </div>
+
+    <div style="margin-top:48px">
+      <p data-i18n="s00_p1">视频从一口热锅开始。蟹是活的，水已经开了。旁白说：活生生上锅蒸，它们会意识清醒地承受剧烈的痛苦，能听见蟹脚拼命摩擦挣扎的声音——痛到极致，甚至会去啃旁边的葱姜。</p>
+      <p data-i18n="s00_p2">然后它话锋一拐，问了一个很少有人问的问题：那该怎么较为人道地，杀死一只螃蟹。</p>
+      <p class="marginnote" data-i18n="s00_note">一个人愿意为一件「反正要死」的小事停下来想一想，本身就值得记一笔。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 01 -->
+<section id="s01">
+  <div class="sec-head narrow">
+    <div class="sec-num"><span>01</span></div>
+    <div>
+      <p class="kicker">It has no face</p>
+      <h2 data-i18n="s01_h2">它没有表情，<br>但它有神经</h2>
+    </div>
+  </div>
+  <div class="narrow">
+    <p data-i18n="s01_p1">蟹壳上不长一张脸。我们判断痛苦，向来是靠表情：皱眉、龇牙、一声叫。于是没有表情的生命，痛苦就很容易被当成不存在。</p>
+    <p data-i18n="s01_p2">可是神经不必长在脸上。</p>
+    <p data-i18n="s01_p3">视频里那句话说得朴素——「原来螃蟹是有痛觉神经的」。科学上更谨慎的说法叫<strong>伤害感受</strong>：它的身体里有感知伤害的神经，会对高温、穿刺作出回避，会记住疼的位置，会在受伤后改变行为。「这算不算我们理解的那种痛」，学界至今还在争；但「它们能感受到伤害」，正在从猜测变成共识。</p>
+    <p data-i18n="s01_p4">这条线一旦划过去，锅里那声刮擦，性质就变了。它不再只是「食材在动」。</p>
+    <p class="marginnote" data-i18n="s01_note">看不见的东西，不等于不存在；只是我们没有为它准备一套表情。</p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="s02">
+  <div class="sec-head narrow">
+    <div class="sec-num"><span>02</span></div>
+    <div>
+      <p class="kicker">Two centres</p>
+      <h2 data-i18n="s02_h2">两个点，<br>和一次更快的结束</h2>
+    </div>
+  </div>
+
+  <div class="narrow">
+    <p data-i18n="s02_p1">博主给的办法其实很朴素，甚至有点手艺人的味道：螃蟹有两个主要的神经中枢——一个在头甲浅浅的凹陷下面，一个在尾部的小孔位置。用细长、尖锐的工具，快速把这两处刺穿、破坏掉，它会在几秒内失去意识，之后的加热它已经感觉不到。</p>
+    <p data-i18n="s02_p2">换个说法：不是让它「死得好看」，是让它<strong>在那几十秒里不存在</strong>。</p>
+  </div>
+
+  <div class="narrow">
+    <div class="diagram rise">
+      <p class="small" style="margin-bottom:16px;" data-i18n="s02_dlabel">示意图 · 点一下这两个点</p>
+      <div class="diagram-grid">
+        <div class="crab-stage" id="crabStage">
+          <img src="assets/crab-crop.png" alt="螃蟹的两个神经中枢示意图">
+          <button class="hotspot pulse" data-k="a" style="left:52%;top:32.5%" aria-label="A"></button>
+          <button class="hotspot pulse" data-k="b" style="left:52.8%;top:54%" aria-label="B"></button>
+          <div class="hs-legend">
+            <button class="hs-chip" data-k="a"><i>A</i><span data-i18n="chip_a">头部浅凹下方</span></button>
+            <button class="hs-chip" data-k="b"><i>B</i><span data-i18n="chip_b">尾部小孔</span></button>
+          </div>
+        </div>
+        <div id="nervePanel"><p class="hint">还没点。<br>这只螃蟹，现在还是完整的。</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="narrow" style="margin-top:44px;">
+    <h3 data-i18n="s02_h3">另一条路：不必用手</h3>
+    <p style="margin-top:14px;" data-i18n="s02_p3">如果嫌手上这一步太麻烦，还有更彻底的做法：先电击让它在瞬间失去意识，再用专用设备处理。视频里提到，有的设备几秒钟就能让甲壳类动物死亡——快，且不需要谁鼓起勇气。</p>
+    <p class="small" style="margin-top:24px;" data-i18n="s02_p4">顺带一提：把螃蟹放进冷冻室十几分钟让它「休眠」，是流传很广的民间做法。它的效果仍有争议，但至少比直接进滚水温和得多。</p>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="s03">
+  <div class="sec-head narrow">
+    <div class="sec-num"><span>03</span></div>
+    <div>
+      <p class="kicker">The law is slow</p>
+      <h2 data-i18n="s03_h2">有些地方，<br>已经把它写进了法</h2>
+    </div>
+  </div>
+  <div class="narrow">
+    <p data-i18n="s03_p1">这不是某个博主的洁癖。视频里提到，承认这类动物具备痛觉能力的国家正在变多——瑞士、新西兰已经立法，禁止在清醒状态下活煮甲壳类，要求先电击、或先破坏神经，才允许下锅。</p>
+    <p data-i18n="s03_p2">法律总是慢的，它跟在共识后面走。而共识也是慢的，它跟在一次次「原来如此」后面走。</p>
+    <p data-i18n="s03_p3">所以这条视频真正的作用，可能不是教人怎么杀螃蟹。它只是把一件被厨房噪音盖住的事，重新放回耳朵里。</p>
+    <p class="marginnote" data-i18n="s03_note">我不打算把这一页写成判决书。吃螃蟹没有错，只是「怎么吃」开始有了选项。</p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="s04">
+  <div class="sec-head narrow">
+    <div class="sec-num"><span>04</span></div>
+    <div>
+      <p class="kicker">The bill</p>
+      <h2 data-i18n="s04_h2">共情，是奖赏<br>还是惩罚</h2>
+    </div>
+  </div>
+
+  <div class="narrow">
+    <p data-i18n="s04_p0">视频最后停在一个问题上，也是它唯一没有给出答案的地方：</p>
+    <div class="quote-card rise" style="margin:26px 0 38px;">
+      <span class="mark">“</span>
+      <blockquote data-i18n="s04_quote">人类的共情能力，<br>到底是奖赏还是惩罚？</blockquote>
+    </div>
+    <p data-i18n="s04_p1">知道得越多，能吃的东西越少；看得越清楚，越难装作没看见。共情像一副额外长出来的痛觉神经——它让你替别人疼，而疼的那一方，往往并不领情，甚至根本不知道。</p>
+    <p data-i18n="s04_p2">可从另一个方向看：正因为会替不相干的东西疼，我们才没有变成「只对自己人温柔」的动物。共情是我们身上唯一不计算得失的那部分。</p>
+    <p data-i18n="s04_p3">它像奖赏，也像税。也许问题不该是「哪一个」，而是——<strong>你愿不愿意继续交这笔税。</strong></p>
+
+    <div class="vote" id="voteBox">
+      <button data-v="reward" data-i18n="vote_reward">我选 · 奖赏</button>
+      <button data-v="punish" data-i18n="vote_punish">我选 · 惩罚</button>
+    </div>
+
+    <div class="reveal-block" id="rv-reward"><p data-i18n="rv_reward"><strong>奖赏。</strong>它让你在毫无回报的地方，仍然愿意弯一次腰。一只螃蟹不会记得你，不会感谢你，这件事在账本上永远亏——但你还是做了，因为做的那一刻，你是你想成为的那种人。</p></div>
+    <div class="reveal-block" id="rv-punish"><p data-i18n="rv_punish"><strong>惩罚。</strong>它让你再也回不到「不知道」的状态。从此每一次下锅都多一道手续，每一顿饭都多一层心事。共情不给你任何好处，只给你更多的麻烦——而你还不能关掉它。</p></div>
+  </div>
+</section>
+
+<!-- SMALL THING -->
+<section id="s05">
+  <div class="narrow">
+    <p class="kicker">A small thing</p>
+    <h2 style="margin-bottom:18px;" data-i18n="s05_h2">在它入锅之前，先停三秒</h2>
+    <p class="lead" data-i18n="s05_lead">不必立刻改变什么。只要在下一次动手之前，多这三秒。</p>
+    <div class="hold-box rise">
+      <button class="hold-btn" id="holdBtn" data-i18n="hold_btn" style="--p: 0;">按住三秒</button>
+      <p class="hold-caption" id="holdCap" data-i18n="hold_cap">长按圆环，等它走完一圈</p>
+    </div>
+    <p class="hold-result" id="holdResult" data-i18n="hold_result">三秒。你刚才做的事，对那只螃蟹没有任何用。<br>但对你有一点用——<em>你记得它是有神经的了。</em></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-title">Sources &amp; Notes</div>
+  <div class="foot-grid">
+    <div>
+      <div><a href="https://v.douyin.com/_crAN8OEfns/" target="_blank" rel="noopener" data-i18n="foot_b1a">抖音 · 原视频 ↗</a></div>
+      <div data-i18n="foot_b1b">画面与旁白内容来自该视频，账号水印为「娱姐木婉清」。</div>
+    </div>
+    <div>
+      <div data-i18n="foot_b2a">本页文字为原创整理与评论，观点仅代表本页本身。</div>
+      <div data-i18n="foot_b2b">非科普、非指南；涉及动物的处置，请以当地法规与实际条件为准。</div>
+    </div>
+    <div>
+      <div data-i18n="foot_b3a">纯本地静态页 · 无外部依赖</div>
+      <div data-i18n="foot_b3b">写于 2026 年 12 月</div>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+/* ============ i18n ============ */
+const I18N = {
+
+zh:{
+  _title:'在它入锅之前 · 一份关于疼痛的观察笔记',
+  _desc:'螃蟹有痛觉神经吗？一条关于人道杀蟹的抖音分享，和三个不得不面对的问题。',
+  h_left:'观察笔记 · 关于疼痛',
+  h_note:'A NOTE ON EMPATHY — NO.02',
+  hero_eyebrow:'一条抖音分享，和三个不得不面对的问题',
+  hero_h1:'在它被放进锅里<br>之前，<em>先看见它的疼</em>',
+  hero_lead1:'不是因为水有多热。<br>是因为那一声——蟹脚刮过锅盖，一下，一下，慢慢变弱。',
+  hero_lead2:'然后我们才被告知：它不是不知道疼，<br>它只是不会喊。',
+  hero_link1:'先看那条分享 ↓',
+  hero_link2:'从第一件事读起 ↓',
+  hero_fig:'图 / 本站手绘',
+  s00_h2:'缘起：一句被说破的常识',
+  s00_quote:'原来螃蟹，是有痛觉神经的。',
+  s00_tags:'<span>#螃蟹</span><span>#人道主义</span><span>#万万没想到</span><span>#善良</span>',
+  s00_size:'一条 38 秒的厨房视频',
+  s00_p1:'视频从一口热锅开始。蟹是活的，水已经开了。旁白说：活生生上锅蒸，它们会意识清醒地承受剧烈的痛苦，能听见蟹脚拼命摩擦挣扎的声音——痛到极致，甚至会去啃旁边的葱姜。',
+  s00_p2:'然后它话锋一拐，问了一个很少有人问的问题：那该怎么较为人道地，杀死一只螃蟹。',
+  s00_note:'一个人愿意为一件「反正要死」的小事停下来想一想，本身就值得记一笔。',
+  s01_h2:'它没有表情，<br>但它有神经',
+  s01_p1:'蟹壳上不长一张脸。我们判断痛苦，向来是靠表情：皱眉、龇牙、一声叫。于是没有表情的生命，痛苦就很容易被当成不存在。',
+  s01_p2:'可是神经不必长在脸上。',
+  s01_p3:'视频里那句话说得朴素——「原来螃蟹是有痛觉神经的」。科学上更谨慎的说法叫<strong>伤害感受</strong>：它的身体里有感知伤害的神经，会对高温、穿刺作出回避，会记住疼的位置，会在受伤后改变行为。「这算不算我们理解的那种痛」，学界至今还在争；但「它们能感受到伤害」，正在从猜测变成共识。',
+  s01_p4:'这条线一旦划过去，锅里那声刮擦，性质就变了。它不再只是「食材在动」。',
+  s01_note:'看不见的东西，不等于不存在；只是我们没有为它准备一套表情。',
+  s02_h2:'两个点，<br>和一次更快的结束',
+  s02_p1:'博主给的办法其实很朴素，甚至有点手艺人的味道：螃蟹有两个主要的神经中枢——一个在头甲浅浅的凹陷下面，一个在尾部的小孔位置。用细长、尖锐的工具，快速把这两处刺穿、破坏掉，它会在几秒内失去意识，之后的加热它已经感觉不到。',
+  s02_p2:'换个说法：不是让它「死得好看」，是让它<strong>在那几十秒里不存在</strong>。',
+  s02_dlabel:'示意图 · 点一下这两个点',
+  chip_a:'头部浅凹下方',
+  chip_b:'尾部小孔',
+  nerve_hint:'还没点。<br>这只螃蟹，现在还是完整的。',
+  nerve_a_t:'A · 头部浅凹下方',
+  nerve_a_d:'第一处在头甲的浅凹底下，靠近头部。细长的尖器从这里下去，最先断掉的是它「知道自己在哪」的那部分。',
+  nerve_b_t:'B · 尾部小孔',
+  nerve_b_d:'第二处在腹部末端的小孔位置，靠尾。两处都破坏掉，信号就再也传不到全身——它在几秒内失去意识。',
+  nerve_ab_t:'两处都断了',
+  nerve_ab_d:'它不是被烫死的，是先被关掉了。之后的温度，它已经收不到。<em>快，且不需要谁长时间看着。</em>',
+  s02_h3:'另一条路：不必用手',
+  s02_p3:'如果嫌手上这一步太麻烦，还有更彻底的做法：先电击让它在瞬间失去意识，再用专用设备处理。视频里提到，有的设备几秒钟就能让甲壳类动物死亡——快，且不需要谁鼓起勇气。',
+  s02_p4:'顺带一提：把螃蟹放进冷冻室十几分钟让它「休眠」，是流传很广的民间做法。它的效果仍有争议，但至少比直接进滚水温和得多。',
+  s03_h2:'有些地方，<br>已经把它写进了法',
+  s03_p1:'这不是某个博主的洁癖。视频里提到，承认这类动物具备痛觉能力的国家正在变多——瑞士、新西兰已经立法，禁止在清醒状态下活煮甲壳类，要求先电击、或先破坏神经，才允许下锅。',
+  s03_p2:'法律总是慢的，它跟在共识后面走。而共识也是慢的，它跟在一次次「原来如此」后面走。',
+  s03_p3:'所以这条视频真正的作用，可能不是教人怎么杀螃蟹。它只是把一件被厨房噪音盖住的事，重新放回耳朵里。',
+  s03_note:'我不打算把这一页写成判决书。吃螃蟹没有错，只是「怎么吃」开始有了选项。',
+  s04_h2:'共情，是奖赏<br>还是惩罚',
+  s04_p0:'视频最后停在一个问题上，也是它唯一没有给出答案的地方：',
+  s04_quote:'人类的共情能力，<br>到底是奖赏还是惩罚？',
+  s04_p1:'知道得越多，能吃的东西越少；看得越清楚，越难装作没看见。共情像一副额外长出来的痛觉神经——它让你替别人疼，而疼的那一方，往往并不领情，甚至根本不知道。',
+  s04_p2:'可从另一个方向看：正因为会替不相干的东西疼，我们才没有变成「只对自己人温柔」的动物。共情是我们身上唯一不计算得失的那部分。',
+  s04_p3:'它像奖赏，也像税。也许问题不该是「哪一个」，而是——<strong>你愿不愿意继续交这笔税。</strong>',
+  vote_reward:'我选 · 奖赏',
+  vote_punish:'我选 · 惩罚',
+  rv_reward:'<strong>奖赏。</strong>它让你在毫无回报的地方，仍然愿意弯一次腰。一只螃蟹不会记得你，不会感谢你，这件事在账本上永远亏——但你还是做了，因为做的那一刻，你是你想成为的那种人。',
+  rv_punish:'<strong>惩罚。</strong>它让你再也回不到「不知道」的状态。从此每一次下锅都多一道手续，每一顿饭都多一层心事。共情不给你任何好处，只给你更多的麻烦——而你还不能关掉它。',
+  s05_h2:'在它入锅之前，先停三秒',
+  s05_lead:'不必立刻改变什么。只要在下一次动手之前，多这三秒。',
+  hold_btn:'按住三秒',
+  hold_cap:'长按圆环，等它走完一圈',
+  hold_cap_done:'停完了。',
+  hold_cap_reset:'松手了，再来一次',
+  hold_btn_done:'三秒',
+  hold_result:'三秒。你刚才做的事，对那只螃蟹没有任何用。<br>但对你有一点用——<em>你记得它是有神经的了。</em>',
+  foot_b1a:'抖音 · 原视频 ↗',
+  foot_b1b:'画面与旁白内容来自该视频，账号水印为「娱姐木婉清」。',
+  foot_b2a:'本页文字为原创整理与评论，观点仅代表本页本身。',
+  foot_b2b:'非科普、非指南；涉及动物的处置，请以当地法规与实际条件为准。',
+  foot_b3a:'纯本地静态页 · 无外部依赖',
+  foot_b3b:'写于 2026 年 12 月'
+},
+
+en:{
+  _title:'Before It Goes Into the Pot · Notes on Pain',
+  _desc:'Do crabs feel pain? A Douyin video on humane slaughter, and three questions we would rather avoid.',
+  h_left:'Field notes · on pain',
+  h_note:'A NOTE ON EMPATHY — NO.02',
+  hero_eyebrow:'One Douyin share, and three questions we would rather not face',
+  hero_h1:'Before the pot,<br><em>see that it hurts</em>',
+  hero_lead1:'Not because the water is so hot.<br>Because of that sound — a crab’s legs scraping the lid. Once. Again. Growing weaker.',
+  hero_lead2:'And only then are we told: it is not that it feels nothing.<br>It simply cannot cry out.',
+  hero_link1:'Start with the share ↓',
+  hero_link2:'Read the first point ↓',
+  hero_fig:'Drawing / hand-drawn for this page',
+  s00_h2:'Where it began: a commonplace, said out loud',
+  s00_quote:'So crabs really do have nerves for pain.',
+  s00_tags:'<span>#crabs</span><span>#humane</span><span>#unexpected</span><span>#kindness</span>',
+  s00_size:'A 38-second kitchen video',
+  s00_p1:'The video opens on a hot pot. The crab is alive; the water is already boiling. The narration says: steamed alive, they endure severe pain fully conscious — you can hear the legs scraping and struggling against the lid, and at the extreme they will even bite at the ginger and scallion beside them.',
+  s00_p2:'Then it turns, and asks a question few people ask: what would it look like to kill a crab a little more humanely?',
+  s00_note:'That someone would pause over something “going to die anyway” is itself worth writing down.',
+  s01_h2:'It has no face,<br>but it has nerves',
+  s01_p1:'A shell does not grow a face. We have always judged pain by expression: a frown, clenched teeth, a cry. So for a life without expression, pain is easily assumed not to exist.',
+  s01_p2:'But nerves do not need to grow on the face.',
+  s01_p3:'The video puts it plainly — “so crabs really do have nerves for pain.” Science is more careful and calls it <strong>nociception</strong>: there are nerves that register harm, that avoid heat and puncture, that remember where it hurt, that change behaviour after injury. Whether that counts as the pain we mean is still argued over; that they can register harm is moving from guesswork to consensus.',
+  s01_p4:'Once that line is crossed, the scraping in the pot changes character. It is no longer just “the ingredient moving”.',
+  s01_note:'What cannot be seen is not the same as what does not exist. We simply never prepared an expression for it.',
+  s02_h2:'Two points,<br>and a slightly quicker end',
+  s02_p1:'The method is plain, almost artisanal: a crab has two main nerve centres — one beneath the shallow notch of the head shell, one at the small opening near the tail. Drive a slim, sharp tool quickly through both, and it loses consciousness within seconds; the heat that follows no longer reaches it.',
+  s02_p2:'Put another way: not making it “die nicely”, but making it <strong>not exist for those few dozen seconds</strong>.',
+  s02_dlabel:'Diagram · tap the two points',
+  chip_a:'Head notch',
+  chip_b:'Tail opening',
+  nerve_hint:'Nothing tapped yet.<br>For now, this crab is still whole.',
+  nerve_a_t:'A · Under the head notch',
+  nerve_a_d:'The first sits beneath the shallow notch of the head shell, close to the head. The slim tip goes in here, and what is cut first is the part that knows where it is.',
+  nerve_b_t:'B · The tail opening',
+  nerve_b_d:'The second is the small opening at the end of the abdomen, near the tail. Break both, and the signal no longer reaches the body — it loses consciousness in seconds.',
+  nerve_ab_t:'Both are cut',
+  nerve_ab_d:'It was not boiled to death. It was switched off first. The temperature afterwards no longer arrives. <em>Fast — and no one has to watch for long.</em>',
+  s02_h3:'Another road: hands off',
+  s02_p3:'If that step by hand feels like too much, there is a more thorough way: stun it with an electric current so consciousness ends instantly, then use dedicated equipment. The video mentions machines that kill crustaceans in seconds — fast, and no one has to work up the courage.',
+  s02_p4:'A side note: chilling crabs in a freezer for ten-odd minutes to “sedate” them is a widely circulated home method. Its effect is still debated, but it is at least gentler than going straight into rolling water.',
+  s03_h2:'Some places have<br>already written it into law',
+  s03_p1:'This is not one blogger’s fussiness. The video notes that more countries now recognise pain capacity in these animals — Switzerland and New Zealand have legislated, banning the live boiling of crustaceans while conscious and requiring electric stunning or nerve destruction first.',
+  s03_p2:'Law is always slow; it walks behind consensus. And consensus is slow too; it walks behind each “oh, so that’s how it is”.',
+  s03_p3:'So the real work of that video may not be teaching anyone how to kill a crab. It only puts back into your ears something the kitchen noise had covered.',
+  s03_note:'I am not turning this page into a verdict. Eating crabs is not wrong; it is only that “how” has begun to have options.',
+  s04_h2:'Is empathy a reward,<br>or a punishment',
+  s04_p0:'The video ends on a question — the one place it offers no answer:',
+  s04_quote:'Human empathy —<br>is it a reward, or a punishment?',
+  s04_p1:'The more you know, the less you can eat; the more clearly you see, the harder it is to pretend you did not. Empathy is like an extra nerve for pain grown where there was none — it makes you hurt on someone else’s behalf, and the one hurting rarely thanks you, or even knows.',
+  s04_p2:'From the other side: precisely because we can hurt for things unrelated to us, we have not become animals kind only to their own. Empathy is the one part of us that does not do the arithmetic.',
+  s04_p3:'It is like a reward, and like a tax. Perhaps the question is not “which one”, but — <strong>are you willing to keep paying it.</strong>',
+  vote_reward:'My answer · reward',
+  vote_punish:'My answer · punishment',
+  rv_reward:'<strong>Reward.</strong> It lets you bend once where nothing will be returned. A crab will not remember you or thank you; on the ledger this is always a loss — and you did it anyway, because in that moment you were the person you wanted to be.',
+  rv_punish:'<strong>Punishment.</strong> It means you can never go back to not knowing. From now on every pot has one more step, every meal one more weight. Empathy gives you nothing and only adds trouble — and you cannot switch it off.',
+  s05_h2:'Before it goes in, stop for three seconds',
+  s05_lead:'Nothing has to change right now. Just these three seconds, before your next move.',
+  hold_btn:'Hold 3 sec',
+  hold_cap:'Press and hold the ring until it completes a circle',
+  hold_cap_done:'Done.',
+  hold_cap_reset:'Released — try again',
+  hold_btn_done:'3 s',
+  hold_result:'Three seconds. What you just did means nothing to that crab.<br>It means something to you — <em>you remembered that it has nerves.</em>',
+  foot_b1a:'Douyin · original video ↗',
+  foot_b1b:'Footage and narration from that video; the account watermark reads “娱姐木婉清”.',
+  foot_b2a:'Text on this page is original writing and commentary; the views are this page’s own.',
+  foot_b2b:'Not a science explainer, not a guide. For handling animals, follow local law and real conditions.',
+  foot_b3a:'Local static page · no external dependencies',
+  foot_b3b:'Written December 2026'
+},
+
+ja:{
+  _title:'鍋に入れる前に · 痛みについての観察ノート',
+  _desc:'カニに痛覚はあるのか。人道的な殺し方をめぐる抖音の動画と、目を逸らせない三つの問い。',
+  h_left:'観察ノート · 痛みについて',
+  h_note:'A NOTE ON EMPATHY — NO.02',
+  hero_eyebrow:'一本の抖音動画と、目を逸らせない三つの問い',
+  hero_h1:'鍋に入れられる前に、<br><em>その痛みを見ておく</em>',
+  hero_lead1:'水がどれほど熱いか、ではない。<br>あの音だ——カニの脚が鍋蓋を引っかく音。一度、また一度、しだいに弱くなる。',
+  hero_lead2:'そして私たちは教えられる。痛みを知らないのではなく、<br>ただ、叫べないだけなのだと。',
+  hero_link1:'まず共有から見る ↓',
+  hero_link2:'最初の項目から読む ↓',
+  hero_fig:'図 / 本ページの手描き',
+  s00_h2:'はじまり：言われてみれば当たり前のこと',
+  s00_quote:'カニには、痛覚の神経がある。',
+  s00_tags:'<span>#カニ</span><span>#人道主義</span><span>#まさか</span><span>#優しさ</span>',
+  s00_size:'38秒のキッチン動画',
+  s00_p1:'動画は熱い鍋から始まる。カニは生きていて、水はもう沸いている。ナレーションが言う——生きたまま蒸すと、彼らは意識を保ったまま激しい痛みを受ける。脚が必死に鍋を擦る音が聞こえ、極限まで痛むと、隣のネギやショウガに噛みつくことさえある。',
+  s00_p2:'そこから話は切り、ほとんど誰も訊かない問いを立てる。カニを「より人道的に」殺すとは、どういうことなのか。',
+  s00_note:'「どうせ死ぬ」もののために一度立ち止まって考えられる人がいる——それ自体を書き留めておく価値がある。',
+  s01_h2:'顔はない、<br>だが神経はある',
+  s01_p1:'甲羅に顔は生えない。私たちは苦痛を表情で測ってきた。眉をひそめる、歯を食いしばる、声を上げる。だから表情のない生きものの痛みは、存在しないことにされやすい。',
+  s01_p2:'だが神経は、顔に生える必要はない。',
+  s01_p3:'動画の言い方は素朴だった——「カニには痛覚の神経がある」。科学ではより慎重に<strong>侵害受容</strong>と呼ぶ。害を感知する神経があり、高温や穿刺を避け、痛みの場所を覚え、傷ついた後は行動を変える。「それが私たちの言う痛みか」は今も議論だが、「害を感じている」は推測から合意へ変わりつつある。',
+  s01_p4:'その線を一度越えれば、鍋の中のあの音の意味は変わる。「食材が動いている」だけではなくなる。',
+  s01_note:'見えないものは、存在しないのではない。ただ、私たちがそれ用の表情を用意していないだけだ。',
+  s02_h2:'二つの点と、<br>少し早い終わり',
+  s02_p1:'やり方は素朴で、どこか手仕事めいている。カニには主要な神経中枢が二つある。一つは頭甲の浅い窪みの下、もう一つは尾部の小さな孔。細く鋭い道具でこの二箇所を素早く刺し通して壊す。すると数秒で意識を失い、その後の加熱はもう届かない。',
+  s02_p2:'言い換えれば、「よく死ぬ」ことではなく、<strong>あの数十秒を存在しないことに</strong>する、ということ。',
+  s02_dlabel:'図 · この二点を押す',
+  chip_a:'頭部の浅い窪みの下',
+  chip_b:'尾部の小孔',
+  nerve_hint:'まだ押していない。<br>このカニは、いまはまだ全体だ。',
+  nerve_a_t:'A · 頭部の浅い窪みの下',
+  nerve_a_d:'一箇所目は頭甲の浅い窪みの下、頭に近い側。細い先端がここから入り、最初に切れるのは「自分がどこにいるか」を知る部分。',
+  nerve_b_t:'B · 尾部の小孔',
+  nerve_b_d:'二箇所目は腹部の末端、尾に近い小さな孔。両方を壊せば、信号はもう全身に届かない——数秒で意識を失う。',
+  nerve_ab_t:'二箇所とも切れた',
+  nerve_ab_d:'煮られて死んだのではない。先に、切られたのだ。その後の温度はもう届かない。<em>速い。そして誰かが長く見ていなくても済む。</em>',
+  s02_h3:'もう一つの道：手を使わない',
+  s02_p3:'手間が嫌なら、もっと徹底した方法がある。まず感電させて一瞬で意識を失わせ、専用の装置で処理する。動画では、数秒で甲殻類を死なせられる装置があると述べていた——速く、誰かが勇気を出す必要もない。',
+  s02_p4:'ちなみに、冷凍庫に十数分入れて「休眠」させるのは広く流布した民間の方法。効果には議論があるが、少なくとも沸騰した湯に直接入れるよりは穏やかだ。',
+  s03_h2:'いくつかの国では、<br>すでに法に書かれている',
+  s03_p1:'ある投稿者の潔癖ではない。動画では、こうした動物に痛覚能力を認める国が増えていると述べられていた——スイスとニュージーランドはすでに立法し、意識のある状態での生煮を禁じ、感電または神経の破壊を先に行うことを求めている。',
+  s03_p2:'法はいつも遅い。合意の後ろを歩く。合意もまた遅い。「そうだったのか」の後ろを歩く。',
+  s03_p3:'だからこの動画の本当の働きは、カニの殺し方を教えることではないのかもしれない。台所の騒音に覆われていた何かを、もう一度耳に戻しただけだ。',
+  s03_note:'このページを判決文にするつもりはない。カニを食べることは間違いではない。ただ「どう食べるか」に選択肢が生まれただけだ。',
+  s04_h2:'共感は、<br>報酬か、それとも罰か',
+  s04_p0:'動画は最後に一つの問いで止まる。唯一、答えを出さなかった場所だ。',
+  s04_quote:'人間の共感能力は、<br>報酬なのか、罰なのか。',
+  s04_p1:'知るほど食べられるものが減り、はっきり見るほど見なかったことにしにくくなる。共感は余分に生えた痛覚神経のようだ——他人の代わりに痛む。しかも痛む側は、多くの場合それを知りもしない。',
+  s04_p2:'別の方向から見れば、無関係なものの代わりに痛むからこそ、「身内にだけ優しい」動物にならずに済んでいる。共感は私たちの中で唯一、損得を計算しない部分だ。',
+  s04_p3:'報酬のようでもあり、税のようでもある。問うべきは「どちらか」ではなく——<strong>その税を払い続ける気があるか</strong>、なのかもしれない。',
+  vote_reward:'私の答え · 報酬',
+  vote_punish:'私の答え · 罰',
+  rv_reward:'<strong>報酬。</strong>何の報いもない場所で、それでも一度腰をかがめられる。カニはあなたを覚えていないし、感謝もしない。帳簿では永遠に赤字だ。それでもやったのは、その瞬間の自分が、なりたい自分だったからだ。',
+  rv_punish:'<strong>罰。</strong>「知らなかった」状態にはもう戻れない。以後、鍋のたびに手順が一つ増え、食卓のたびに心の荷が一つ増える。共感は何も与えない。ただ厄介を増やす。しかも切れない。',
+  s05_h2:'鍋に入れる前に、三秒だけ止まる',
+  s05_lead:'すぐに何かを変えなくていい。次に手を動かす前に、この三秒を。',
+  hold_btn:'三秒押す',
+  hold_cap:'円を長押しして、一周させてください',
+  hold_cap_done:'止まれた。',
+  hold_cap_reset:'離した。もう一度',
+  hold_btn_done:'三秒',
+  hold_result:'三秒。さっきのことは、あのカニには何の意味もない。<br>でもあなたには少しある——<em>神経があることを、覚えていた。</em>',
+  foot_b1a:'抖音 · 元の動画 ↗',
+  foot_b1b:'映像とナレーションは当該動画による。アカウントの透かしは「娱姐木婉清」。',
+  foot_b2a:'本文は独自の整理とコメントで、意見はこのページ自身のもの。',
+  foot_b2b:'科学解説でも手引でもない。動物の扱いは現地の法規と実際の条件に従うこと。',
+  foot_b3a:'ローカル静的ページ · 外部依存なし',
+  foot_b3b:'2026年12月に書く'
+},
+
+ko:{
+  _title:'냄비에 들어가기 전 · 통증에 관한 관찰 노트',
+  _desc:'게에게 통각이 있을까. 인간적인 도축을 다룬 더우인 영상과, 외면하고 싶은 세 가지 질문.',
+  h_left:'관찰 노트 · 통증에 대하여',
+  h_note:'A NOTE ON EMPATHY — NO.02',
+  hero_eyebrow:'한 편의 더우인 공유와, 외면하고 싶은 세 가지 질문',
+  hero_h1:'냄비에 들어가기 전에,<br><em>그 통증을 먼저 보기</em>',
+  hero_lead1:'물이 얼마나 뜨거운지의 문제가 아니다.<br>그 소리다 — 게의 다리가 냄비 뚜껑을 긁는 소리. 한 번, 또 한 번, 점점 약해진다.',
+  hero_lead2:'그리고 나서야 우리는 듣는다. 통증을 모르는 게 아니라,<br>다만 소리칠 수 없을 뿐이라고.',
+  hero_link1:'공유부터 보기 ↓',
+  hero_link2:'첫 번째 이야기부터 ↓',
+  hero_fig:'그림 / 이 페이지의 손그림',
+  s00_h2:'기원: 말로 드러난 하나의 상식',
+  s00_quote:'게에게도 통각 신경이 있다.',
+  s00_tags:'<span>#게</span><span>#인도주의</span><span>#설마</span><span>#선의</span>',
+  s00_size:'38초의 부엌 영상',
+  s00_p1:'영상은 뜨거운 냄비에서 시작한다. 게는 살아 있고 물은 이미 끓고 있다. 나레이션이 말한다 — 산 채로 찌면, 의식이 있는 상태로 극심한 고통을 겪는다. 다리가 필사적으로 냄비를 긁는 소리가 들리고, 극한의 고통에서는 옆의 파나 생강을 물기까지 한다.',
+  s00_p2:'그리고 화제를 튼다. 거의 아무도 묻지 않는 질문을 — 게를 “더 인간적으로” 죽인다는 것은 무엇인가.',
+  s00_note:'“어차피 죽을” 일에 잠깐 멈춰 생각하는 사람이 있다는 것, 그것 자체를 적어 둘 만하다.',
+  s01_h2:'얼굴은 없지만,<br>신경은 있다',
+  s01_p1:'갑각에는 얼굴이 자라지 않는다. 우리는 고통을 표정으로 읽어 왔다. 찡그림, 이 악물기, 외침. 그래서 표정 없는 생명의 고통은 없는 것으로 여겨지기 쉽다.',
+  s01_p2:'하지만 신경은 얼굴에 있을 필요가 없다.',
+  s01_p3:'영상의 표현은 소박했다 — “게에게 통각 신경이 있다”. 과학에서는 더 조심스럽게 <strong>침해수용</strong>이라 부른다. 몸에 해를 감지하는 신경이 있고, 고온과 찌르기를 피하며, 아픈 곳을 기억하고, 다친 뒤 행동을 바꾼다. “그것이 우리가 말하는 통증인가”는 여전히 논쟁이지만, “해를 느낀다”는 추측에서 공통 인식으로 옮겨가고 있다.',
+  s01_p4:'그 선을 한 번 넘으면, 냄비 속 그 소리의 성질이 달라진다. 더 이상 “재료가 움직인다”가 아니다.',
+  s01_note:'보이지 않는 것이 없는 것은 아니다. 다만 우리가 그것을 위한 표정을 준비하지 못했을 뿐이다.',
+  s02_h2:'두 개의 점,<br>그리고 조금 더 빠른 끝',
+  s02_p1:'방법은 소박하고 어딘가 장인의 손끝 같다. 게에는 주요 신경 중추가 둘 있다. 하나는 갑각의 얕은 홈 아래, 다른 하나는 꼬리 쪽 작은 구멍. 가늘고 날카로운 도구로 이 두 곳을 빠르게 찌르고 파괴하면, 몇 초 안에 의식을 잃고 그 뒤의 가열은 이미 닿지 않는다.',
+  s02_p2:'바꿔 말하면, “좋게 죽는” 것이 아니라 <strong>그 수십 초를 없게 만드는</strong> 일이다.',
+  s02_dlabel:'도해 · 이 두 점을 눌러 보기',
+  chip_a:'머리쪽 얕은 홈 아래',
+  chip_b:'꼬리 쪽 작은 구멍',
+  nerve_hint:'아직 누르지 않았다.<br>이 게는 지금, 아직 온전하다.',
+  nerve_a_t:'A · 머리쪽 얕은 홈 아래',
+  nerve_a_d:'첫 지점은 갑각의 얕은 홈 아래, 머리에 가까운 쪽. 가는 끝이 여기로 들어가면 가장 먼저 끊기는 것은 “내가 어디 있는지”를 아는 부분.',
+  nerve_b_t:'B · 꼬리 쪽 작은 구멍',
+  nerve_b_d:'둘째는 배 끝, 꼬리에 가까운 작은 구멍. 둘 다 끊으면 신호는 더 이상 몸 전체에 닿지 않는다 — 몇 초 만에 의식을 잃는다.',
+  nerve_ab_t:'둘 다 끊겼다',
+  nerve_ab_d:'끓어 죽은 것이 아니라, 먼저 꺼진 것이다. 그 뒤의 온도는 이미 닿지 않는다. <em>빠르고, 누군가 오래 지켜보지 않아도 된다.</em>',
+  s02_h3:'또 다른 길: 손을 쓰지 않기',
+  s02_p3:'손이 번거롭다면 더 철저한 방법이 있다. 먼저 전기로 기절시켜 찰나에 의식을 잃게 한 뒤, 전용 장비로 처리한다. 영상에서는 몇 초 만에 갑각류를 죽일 수 있는 장비가 있다고 했다 — 빠르고, 누가 용기를 낼 필요도 없다.',
+  s02_p4:'참고로, 게를 냉동실에 십여 분 넣어 “휴면”시키는 것은 널리 퍼진 민간 방법. 효과는 여전히 논쟁이지만, 적어도 끓는 물에 바로 넣는 것보다는 부드럽다.',
+  s03_h2:'어떤 곳에서는,<br>이미 법에 적혀 있다',
+  s03_p1:'어느 블로거의 결벽이 아니다. 영상에서는 이런 동물에게 통각 능력을 인정하는 나라가 늘고 있다고 했다 — 스위스와 뉴질랜드는 이미 입법해, 의식이 있는 상태의 생찜을 금지하고 전기 충격이나 신경 파괴를 먼저 요구한다.',
+  s03_p2:'법은 언제나 느리다. 공통 인식 뒤를 걷는다. 인식도 느리다. “아, 그랬구나”의 뒤를 걷는다.',
+  s03_p3:'그래서 이 영상의 진짜 효용은 게를 죽이는 법을 가르치는 게 아닐지도 모른다. 부엌 소음에 덮여 있던 무엇인가를 다시 귀에 돌려놓았을 뿐이다.',
+  s03_note:'이 페이지를 판결문으로 쓰려는 건 아니다. 게를 먹는 것은 잘못이 아니다. 다만 “어떻게”에 선택지가 생겼을 뿐이다.',
+  s04_h2:'공감은,<br>보상인가 벌인가',
+  s04_p0:'영상은 마지막에 한 가지 질문으로 멈춘다. 답을 주지 않은 유일한 지점이다.',
+  s04_quote:'인간의 공감 능력은,<br>보상일까, 벌일까.',
+  s04_p1:'많이 알수록 먹을 것이 줄고, 선명히 볼수록 못 본 척하기 어려워진다. 공감은 여분으로 자란 통각 신경 같다 — 남의 일에 대신 아프게 한다. 그리고 아픈 쪽은 대개 고맙다고 하지 않고, 심지어 알지도 못한다.',
+  s04_p2:'다른 방향에서 보면, 무관한 것의 일에 아파서야 “식구에게만 다정한” 동물이 되지 않는다. 공감은 우리 안에서 유일하게 셈을 하지 않는 부분이다.',
+  s04_p3:'보상 같기도 하고, 세금 같기도 하다. 물어야 할 것은 “어느 쪽인가”가 아니라 — <strong>그 세금을 계속 낼 마음이 있는가.</strong>',
+  vote_reward:'나의 답 · 보상',
+  vote_punish:'나의 답 · 벌',
+  rv_reward:'<strong>보상.</strong><br>돌아올 것이 없는 곳에서도 한 번 허리를 굽힐 수 있다. 게는 당신을 기억하지 않고 고맙다고도 하지 않는다. 장부에서는 영원히 적자다. 그래도 한 것은, 그 순간의 자신이 되고 싶은 사람이었기 때문이다.',
+  rv_punish:'<strong>벌.</strong><br>“몰랐다”는 상태로는 돌아갈 수 없다. 이제 냄비마다 절차가 하나 늘고, 밥상마다 마음의 무게가 하나 는다. 공감은 아무것도 주지 않고 번거로움만 늘린다. 그리고 끌 수도 없다.',
+  s05_h2:'냄비에 넣기 전에, 3초만 멈추기',
+  s05_lead:'지금 당장 무언가를 바꾸지 않아도 된다. 다음에 손을 움직이기 전, 이 3초만.',
+  hold_btn:'3초 누르기',
+  hold_cap:'원을 길게 눌러 한 바퀴 돌려 주세요',
+  hold_cap_done:'멈췄다.',
+  hold_cap_reset:'놓았다. 다시 한 번',
+  hold_btn_done:'3초',
+  hold_result:'3초. 방금 한 일은 그 게에게 아무 의미가 없다.<br>하지만 당신에게는 조금 있다 — <em>신경이 있다는 걸 기억했다.</em>',
+  foot_b1a:'더우인 · 원본 영상 ↗',
+  foot_b1b:'화면과 나레이션은 해당 영상에서. 계정 워터마크는 “娱姐木婉清”.',
+  foot_b2a:'본문은 자체 정리와 논평이며, 견해는 이 페이지 자체의 것이다.',
+  foot_b2b:'과학 해설도 지침도 아니다. 동물 처리는 현지 법규와 실제 조건을 따르라.',
+  foot_b3a:'로컬 정적 페이지 · 외부 의존 없음',
+  foot_b3b:'2026년 12월 작성'
+}
+};
+
+/* ============ 语言切换 ============ */
+const rootNodes = [...document.querySelectorAll('[data-i18n]')];
+let curLang = 'zh';
+let nerveState = 'none';
+let voteState = null;
+let holdDone = false;
+const hitSet = new Set();
+
+function renderNerve(){
+  const d = I18N[curLang];
+  const panel = document.getElementById('nervePanel');
+  if(nerveState === 'none'){
+    panel.innerHTML = '<p class="hint">'+d.nerve_hint+'</p>';
+    return;
+  }
+  const t = nerveState === 'ab' ? d.nerve_ab_t : (nerveState === 'a' ? d.nerve_a_t : d.nerve_b_t);
+  const dd = nerveState === 'ab' ? d.nerve_ab_d : (nerveState === 'a' ? d.nerve_a_d : d.nerve_b_d);
+  panel.innerHTML = '<strong>'+t+'</strong><p>'+dd+'</p>';
+}
+
+function applyLang(lang){
+  const d = I18N[lang] || I18N.zh;
+  curLang = I18N[lang] ? lang : 'zh';
+  rootNodes.forEach(n=>{
+    const k = n.dataset.i18n;
+    if(d[k] != null) n.innerHTML = d[k];
+  });
+  document.documentElement.lang = curLang === 'zh' ? 'zh-CN' : curLang;
+  document.title = d._title;
+  const m = document.querySelector('meta[name="description"]');
+  if(m) m.setAttribute('content', d._desc);
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on', b.dataset.lang === curLang));
+  document.querySelectorAll('.hs-chip').forEach(c=>c.classList.remove('on'));
+  document.querySelectorAll('.hotspot').forEach(h=>h.classList.remove('on'));
+  hitSet.forEach(k=>{
+    document.querySelectorAll('[data-k="'+k+'"]').forEach(x=>x.classList.add('on'));
+  });
+  document.getElementById('crabStage').classList.toggle('off', nerveState === 'ab');
+  renderNerve();
+  const hb = document.getElementById('holdBtn'), hc = document.getElementById('holdCap');
+  if(holdDone){
+    hb.innerHTML = d.hold_btn_done; hc.textContent = d.hold_cap_done;
+  }else{
+    hb.innerHTML = d.hold_btn; hc.textContent = d.hold_cap;
+    hb.style.setProperty('--p', 0);
+  }
+  try{ localStorage.setItem('px-lang', curLang); }catch(e){}
+}
+
+(document.getElementById('lang')||{addEventListener(){}}).addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  applyLang(b.dataset.lang);
+  document.querySelectorAll('.hold-result').forEach(el=>{ if(holdDone) el.classList.add('show'); });
+});
+
+/* 初始语言 */
+(function initLang(){
+  let saved = null;
+  try{ saved = localStorage.getItem('px-lang'); }catch(e){}
+  const q = new URLSearchParams(location.search).get('lang');
+  const nav = (navigator.language || '').toLowerCase();
+  let guess = 'zh';
+  if(nav.startsWith('ko')) guess = 'ko';
+  else if(nav.startsWith('ja')) guess = 'ja';
+  else if(nav.startsWith('en')) guess = 'en';
+  applyLang('zh');
+})();
+
+/* ============ 阅读进度 ============ */
+const bar = document.getElementById('bar');
+function onScroll(){
+  const h = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* 入场 */
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+},{threshold:.18});
+document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+
+/* ============ 神经中枢 ============ */
+document.querySelectorAll('[data-k]').forEach(d=>{
+  d.addEventListener('click', ()=>{
+    const k = d.dataset.k;
+    hitSet.add(k);
+    nerveState = hitSet.size >= 2 ? 'ab' : k;
+    document.querySelectorAll('[data-k="'+k+'"]').forEach(x=>x.classList.add('on'));
+    document.querySelectorAll('.hotspot').forEach(h=>h.classList.remove('pulse'));
+    document.getElementById('crabStage').classList.toggle('off', nerveState === 'ab');
+    renderNerve();
+  });
+});
+
+/* ============ 二选一 ============ */
+const voteBox = document.getElementById('voteBox');
+voteBox.addEventListener('click', e=>{
+  const btn = e.target.closest('button'); if(!btn) return;
+  [...voteBox.children].forEach(b=>b.classList.remove('pick'));
+  btn.classList.add('pick');
+  voteState = btn.dataset.v;
+  document.getElementById('rv-reward').classList.toggle('open', voteState === 'reward');
+  document.getElementById('rv-punish').classList.toggle('open', voteState === 'punish');
+});
+
+/* ============ 按住三秒 ============ */
+const btn = document.getElementById('holdBtn'), cap = document.getElementById('holdCap'), res = document.getElementById('holdResult');
+let t0=0, raf=0;
+function tick(){
+  const p = Math.min(1,(performance.now()-t0)/3000);
+  btn.style.setProperty('--p', p*100);
+  if(p>=1){ finish(); return; }
+  raf = requestAnimationFrame(tick);
+}
+function finish(){
+  cancelAnimationFrame(raf);
+  btn.classList.remove('holding'); btn.classList.add('done');
+  holdDone = true;
+  btn.innerHTML = I18N[curLang].hold_btn_done;
+  cap.textContent = I18N[curLang].hold_cap_done;
+  res.classList.add('show');
+}
+function start(e){
+  if(holdDone) return;
+  e.preventDefault();
+  t0 = performance.now(); btn.classList.add('holding');
+  cap.textContent = curLang === 'zh' ? '别松手' : (curLang === 'en' ? 'Keep holding' : curLang === 'ja' ? '離さないで' : '놓지 마세요');
+  raf = requestAnimationFrame(tick);
+}
+function stop(){
+  if(holdDone) return;
+  cancelAnimationFrame(raf); btn.classList.remove('holding');
+  btn.style.setProperty('--p',0);
+  cap.textContent = I18N[curLang].hold_cap_reset;
+}
+btn.addEventListener('mousedown', start);
+btn.addEventListener('touchstart', start, {passive:false});
+addEventListener('mouseup', stop);
+btn.addEventListener('mouseleave', stop);
+btn.addEventListener('touchend', stop);
+</script>
+
+
+
+
+
+
+</body></html>
+
