@@ -1,0 +1,22 @@
+# CHANGELOG
+
+## `f6d7d38`（2026-12-04）
+
+按哈韩站的工程化标准补齐本仓库：
+
+- **补上真正的构建链**：新增 `scripts/build-i18n.mjs`。README 原写的 `build.ps1` 从未进仓库；现在中文 `index.html` + 内联四语词典是唯一真相源，`en/ ja/ ko/` 由 Node 脚本生成，跨平台可复现。生成时同步翻译 65 个 `data-i18n` 节点与 2 个 `data-i18n-alt`、语言链接、`<title>`、description、`og:locale`、`canonical`、`og:url`、JSON-LD 和运行时初始语言。
+- **修掉外文页被中文覆盖的致命 bug**：原页 JS 初始化写死 `applyLang('zh')`，英文/日文/韩文静态页一加载就把译文全部刷回中文。生成页现在改为各自语言，中文源页保持中文。
+- **补齐 SEO**：四语各自 JSON-LD（`Article` + 本地化 `inLanguage` / `keywords` / `url` / `mainEntityOfPage`）；四页加 `<link rel="sitemap">` 与 `favicon.svg`；`og:locale` 按语言改为 `en_US` / `ja_JP` / `ko_KR`。
+- **图片优化**：`crab-ink.png` 433,938 B → WebP 108,856 B（长边 1200）；`crab-crop.png` 374,481 B → WebP 162,450 B。两图用 `<picture><source type="image/webp"><img …png></picture>`，PNG 兜底；社交封面 `cover.png` 保持 PNG，不改 `og:image`。
+- **清理死代码**：删掉指向不存在的 `#lang` 的语言按钮监听、写入后从未读取的 `localStorage['px-lang']` 和 navigator 猜测分支；长按提示文案改走词典 `hold_hold`。
+- **手机端排版**：窄屏隐藏英文副题、语言标签不换行，Hero 在 900px 以下文字在前、插图在后。四语 390px 视口实测 `scrollWidth === innerWidth`，无横向溢出。
+- **校验与机器强制**：新增 `scripts/verify-i18n.mjs`，`VERIFY OK 65 nodes / 2 attrs / 4 pages`，`SELF-TEST 36/36`（36 组故障注入全部判红）；新增 `.githooks/pre-commit` 与 `.githooks/pre-push`，校验不过不许提交或推送，本机 `core.hooksPath` 已指向 `.githooks`。
+- **浏览器验收**：Edge 无头 + CDP 跑四语桌面 1440×1100 与手机 390×844，共 8 张截图；四语热区点击（两处都断）、投票展开、长按三秒完成全部通过，控制台 0 错误，WebP 实际加载成功（`naturalWidth` 1200 / 1150）。
+
+## `8c498d5`（2026-12-04）
+
+README 重写：封面、语言表、结构、构建说明；补 `og:image` / twitter card。
+
+## `fbfa1a2`（2026-12-04）
+
+静态四语版：中/英/日/韩 + hreflang + sitemap。

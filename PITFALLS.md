@@ -1,0 +1,34 @@
+# PITFALLS
+
+## 1. 外文静态页被运行时初始化刷回中文
+
+`index.html` 内嵌四语词典，初始化写死 `applyLang('zh')`。原构建流程只翻译 HTML 文本，没改这一行，于是 en/ja/ko 页一加载，`rootNodes.forEach` 就按 `I18N.zh` 把所有译文覆盖成中文——HTML 源码看着是翻译过的，浏览器里却是中文。
+
+**修法**：构建脚本把 `applyLang('zh')` 替换成该页语言；校验脚本断言生成页含 `applyLang('xx')` 且不含 `applyLang('zh')`，并做故障注入。只检查静态 HTML 逐字一致不够，必须检查运行时初始化语言。
+
+## 2. 语言链接的相对路径分两层
+
+源页在站点根目录，链接是 `./` / `./en/` / `./ja/` / `./ko/`；生成页在 `en/` 之类的子目录，同一批链接必须是 `../` / `../en/` / `../ja/` / `../ko/`。最初构建沿用源页写法，外文页点「EN」会跑到 `/en/en/`。
+
+**修法**：`rewriteLangLinks(html, lang, generated)` 按所在层级分别生成；校验逐条比对四个 `data-lang-link` 的 `href`，并注入错误路径验证判红。
+
+## 3. WebP 的 `srcset` 也要加 `../`
+
+路径改写正则只覆盖 `src=` / `href=`，`<source srcset="assets/…webp">` 漏改，外文页会去 `en/assets/` 找图，浏览器回退到 PNG，体积优化白做。
+
+**修法**：构建脚本单独处理 `srcset="assets/`；校验断言每个页面都有正确 WebP 源、PNG 兜底且文件实际存在。
+
+## 4. 故障注入的两个盲区
+
+- 只断言 `[data-k="a"]` 存在不够：图例 chip 也带同样的属性，把热区按钮的 `data-k` 改坏仍能过关。断言必须精确到 `class="hotspot pulse" data-k="a"`。
+- `sitemap.xml` 四个 `<url>` 块各声明一遍 `x-default`；注入只删第一处，用 `includes()` 断言仍为真。改成计数断言：四语页各一处，总数必须为 4。
+
+**教训**：注入后必须确认断言真的判红；同一属性/链接在页面里出现多次时，优先用计数或更精确的选择器。
+
+## 5. 手机端语言标签会竖排
+
+`日本語` / `한국어` 在 390px 视口被挤成两行，`中文` 也断成「中/文」。窄屏隐藏英文副题 `.h-note`、给 `.lang a` 加 `white-space:nowrap` 并缩小 padding 后恢复单行。Hero 在 900px 以下原先 `order:-1` 把大图顶到标题前，首屏几乎看不到正文，改为文字在前、插图在后。
+
+## 6. 社交封面不要顺手 WebP 化
+
+`cover.png` 是 `og:image` / `twitter:image`，社交平台爬虫对 WebP 支持不一致。正文插图转 WebP + PNG 兜底；封面保持 PNG 原样，只在仓库里留一份供社交卡片读取。
