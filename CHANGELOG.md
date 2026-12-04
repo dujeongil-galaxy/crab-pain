@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## `1145792`（2026-12-04）
+
+站长指出 README 标题「在它入锅之前 · pangxie-note」不利于收录，并要求 Pages 后缀改为 `/one-crab-note/`。
+
+- **仓库改名**：`pangxie-note` → `one-crab-note`（GitHub API PATCH），本地 remote 同步；全站 104 处写死域名同步替换（四语页、sitemap、robots、构建/校验脚本、README）。新 Pages 已 200，旧路径 404。
+- **标题改为搜索问句前置**：中文 `螃蟹有痛觉吗？在它入锅之前 · 甲壳类疼痛观察笔记`；英文 `Do Crabs Feel Pain? …`；日文 `カニに痛覚はあるのか？…`；韩文 `게에게 통각이 있을까? …`。意象标题退为后缀，保留文风。
+- **社交元数据补齐**：新增 `og:title` / `twitter:title`（短标题走词典 `_og`）、`og:description` / `twitter:description`；JSON-LD `headline` 与 keywords 同步前置问句。
+- **机器强制**：校验新增四语标题/关键词问句前置、标题唯一、`og` 短标题、旧拼音域名清零等断言；故障注入 36→43，7 组 SEO 回潮注入全判红。`VERIFY OK 65 nodes / 2 attrs / 4 pages`。
+
 ## `f6d7d38`（2026-12-04）
 
 按哈韩站的工程化标准补齐本仓库：

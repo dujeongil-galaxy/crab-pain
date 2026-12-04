@@ -32,3 +32,15 @@
 ## 6. 社交封面不要顺手 WebP 化
 
 `cover.png` 是 `og:image` / `twitter:image`，社交平台爬虫对 WebP 支持不一致。正文插图转 WebP + PNG 兜底；封面保持 PNG 原样，只在仓库里留一份供社交卡片读取。
+
+## 7. SEO 标题不能只写意象和拼音仓库名
+
+`在它入锅之前 · pangxie-note` 前半是文学意象、后半是拼音 slug，搜索引擎既拿不到搜索意图，也读不出语义。 Pages 后缀 `/pangxie-note/` 同理。
+
+**修法**：把用户真实会搜的问句前置到 `<title>` / JSON-LD `headline` / `keywords` 首位（`螃蟹有痛觉吗` / `Do Crabs Feel Pain?` / `カニに痛覚はあるのか` / `게에게 통각이 있을까`），意象标题退为后缀；README H1 同步改。补齐 `og:title` / `twitter:title` / `og:description` / `twitter:description`，短标题走词典 `_og`，由构建脚本按语言替换，避免外文页社交卡片显示中文。
+
+## 8. GitHub Pages 后缀 = 仓库名，改名后旧路径不保留
+
+Pages 项目站 URL 的 `/xxx/` 就是仓库名，只能通过改仓库名实现，改 CNAME 无效。改名后 `https://dujeongil-galaxy.github.io/旧名/` 直接 404（GitHub 仓库页会重定向，但 Pages 不会），所以必须同时把代码里所有写死的域名/ canonical / sitemap / hreflang / og:url 全量替换，否则新站元数据仍指向旧地址，SEO 白做。
+
+**机器强制**：校验断言所有页面与 sitemap/robots/README/构建脚本里旧 slug 清零，并加 7 组「旧拼音域名回潮」注入；本地 remote 也要 `git remote set-url` 同步，否则推送失败。
