@@ -14,16 +14,16 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://dujeongil-galaxy.github.io/pangxie-note/';
+const SITE = 'https://dujeongil-galaxy.github.io/one-crab-note/';
 const LANGS = ['en', 'ja', 'ko'];
 const ALL = ['zh', ...LANGS];
 const HTML_LANG = { zh: 'zh-Hans', en: 'en', ja: 'ja', ko: 'ko' };
 const OG_LOCALE = { zh: 'zh_CN', en: 'en_US', ja: 'ja_JP', ko: 'ko_KR' };
 const KEYWORDS = {
-  zh: '螃蟹,痛觉,伤害感受,人道屠宰,共情',
-  en: 'crab pain,nociception,humane slaughter,empathy,crustacean sentience',
-  ja: 'カニ 痛覚,侵害受容,人道的な殺し方,共感,甲殻類',
-  ko: '게 통각,침해수용,인간적인 도축,공감,갑각류 감각'
+  zh: '螃蟹有痛觉吗,螃蟹,痛觉,伤害感受,甲壳类,人道屠宰,共情',
+  en: 'do crabs feel pain,crab pain,nociception,humane slaughter,empathy,crustacean sentience',
+  ja: 'カニに痛覚はあるのか,カニ 痛覚,侵害受容,人道的な殺し方,共感,甲殻類',
+  ko: '게에게 통각이 있을까,게 통각,침해수용,인간적인 도축,공감,갑각류 감각'
 };
 const IMAGES = ['crab-ink', 'crab-crop'];
 const HOOKS = ['id="bar"', 'class="hotspot pulse" data-k="a"', 'class="hotspot pulse" data-k="b"',
@@ -60,6 +60,7 @@ function verify(input) {
     if (!d) continue;
     ok('dict.title ' + lang, !!d._title);
     ok('dict.desc ' + lang, !!d._desc);
+    ok('dict.og ' + lang, !!d._og);
     ok('dict.ld ' + lang, !!d._ld && !!d._ld.keywords && !!d._ld.url);
     ok('dict.ld keywords ' + lang, !!d._ld && d._ld.keywords === KEYWORDS[lang]);
     ok('dict.ld url ' + lang, !!d._ld && d._ld.url === SITE + (lang === 'zh' ? '' : lang + '/'));
@@ -93,6 +94,10 @@ function verify(input) {
     ok(lang + ' og:locale', html.includes('<meta property="og:locale" content="' + OG_LOCALE[lang] + '">'));
     ok(lang + ' title', html.includes('<title>' + escAttr(dict[lang]._title) + '</title>'));
     ok(lang + ' description', html.includes('<meta name="description" content="' + escAttr(dict[lang]._desc) + '">'));
+    ok(lang + ' og:title', html.includes('<meta property="og:title" content="' + escAttr(dict[lang]._og) + '">'));
+    ok(lang + ' twitter:title', html.includes('<meta name="twitter:title" content="' + escAttr(dict[lang]._og) + '">'));
+    ok(lang + ' og:description', html.includes('<meta property="og:description" content="' + escAttr(dict[lang]._desc) + '">'));
+    ok(lang + ' twitter:description', html.includes('<meta name="twitter:description" content="' + escAttr(dict[lang]._desc) + '">'));
     ok(lang + ' html lang', html.includes('<html lang="' + HTML_LANG[lang] + '">'));
     ok(lang + ' body lang', html.includes('<body data-lang="' + lang + '">'));
     ok(lang + ' init lang', html.includes("applyLang('" + lang + "')") && (lang === 'zh' || !html.includes("applyLang('zh')")));
@@ -166,6 +171,28 @@ function verify(input) {
   ok('robots sitemap', robots.includes('Sitemap: ' + SITE + 'sitemap.xml'));
   ok('robots allow', /Allow:\s*\//.test(robots));
 
+  /* --- SEO: search-intent headline leads, old pinyin slug is gone --- */
+  const LEAD = {
+    zh: '螃蟹有痛觉吗？', en: 'Do Crabs Feel Pain?',
+    ja: 'カニに痛覚はあるのか？', ko: '게에게 통각이 있을까?'
+  };
+  const titles = ALL.map(l => dict[l]._title);
+  ok('four titles unique', new Set(titles).size === 4);
+  ok('four og titles unique', new Set(ALL.map(l => dict[l]._og)).size === 4);
+  for (const lang of ALL) {
+    const d = dict[lang] || {};
+    ok(lang + ' title leads with question', typeof d._title === 'string' && d._title.startsWith(LEAD[lang]));
+    ok(lang + ' ld headline leads with question', !!d._ld && typeof d._ld.headline === 'string' && d._ld.headline.startsWith(LEAD[lang]));
+    ok(lang + ' keywords lead with question', !!d._ld && typeof d._ld.keywords === 'string' &&
+      d._ld.keywords.toLowerCase().startsWith(LEAD[lang].replace(/[？?]$/, '').toLowerCase()));
+    ok(lang + ' og title is short', typeof d._og === 'string' && d._og.length <= 50 && d._og.startsWith(LEAD[lang]));
+  }
+  ok('outdated slug gone from all pages', ALL.every(l => !pages[l].includes('pangxie-note')));
+  ok('outdated slug gone from sitemap', !sitemap.includes('pangxie-note'));
+  ok('outdated slug gone from robots', !robots.includes('pangxie-note'));
+  ok('outdated slug gone from build script', !fs.readFileSync(path.join(ROOT, 'scripts/build-i18n.mjs'), 'utf8').includes('pangxie-note'));
+  ok('outdated slug gone from README', !fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8').includes('pangxie-note'));
+
   return bad;
 }
 
@@ -206,27 +233,27 @@ const edit = (obj, lang, from, to) => {
 const editAll = (obj, from, to) => { for (const l of ALL) edit(obj, l, from, to); };
 
 inject('en dictionary key renamed', o => editAll(o, 'hero_h1:', 'hero_h1_x:'));
-inject('ja dictionary meta removed', o => edit(o, 'zh', "  _title:'鍋に入れる前に", "  _xxtitle:'鍋に入れる前に"));
-inject('ko keywords changed', o => edit(o, 'zh', '게 통각,침해수용', '错误的关键词'));
+inject('ja dictionary meta removed', o => edit(o, 'zh', "  _title:'カニに痛覚はあるのか？", "  _xxtitle:'カニに痛覚はあるのか？"));
+inject('ko keywords changed', o => edit(o, 'zh', '게에게 통각이 있을까,게 통각', '错误的关键词'));
 inject('zh source text changed', o => edit(o, 'zh', '缘起：一句被说破的常识', '缘起（被改坏）'));
 inject('en node removed', o => edit(o, 'en', '<h1 data-i18n="hero_h1">', '<h1 data-no-i18n="hero_h1">'));
 inject('ja node text changed', o => edit(o, 'ja', '鍋に入れられる前に、', '鍋に入れられる前に【坏】、'));
 inject('ko node count reduced', o => { o.pages.ko = o.pages.ko.replace(/<p data-i18n="s01_p2">[\s\S]*?<\/p>/, ''); });
 inject('en html lang wrong', o => edit(o, 'en', '<html lang="en">', '<html lang="zh-Hans">'));
 inject('ja body lang wrong', o => edit(o, 'ja', '<body data-lang="ja">', '<body data-lang="zh">'));
-inject('ko canonical wrong', o => edit(o, 'ko', '<link rel="canonical" href="https://dujeongil-galaxy.github.io/pangxie-note/ko/">', '<link rel="canonical" href="https://dujeongil-galaxy.github.io/pangxie-note/">'));
-inject('en og:url wrong', o => edit(o, 'en', '<meta property="og:url" content="https://dujeongil-galaxy.github.io/pangxie-note/en/">', '<meta property="og:url" content="https://dujeongil-galaxy.github.io/pangxie-note/">'));
+inject('ko canonical wrong', o => edit(o, 'ko', '<link rel="canonical" href="https://dujeongil-galaxy.github.io/one-crab-note/ko/">', '<link rel="canonical" href="https://dujeongil-galaxy.github.io/one-crab-note/">'));
+inject('en og:url wrong', o => edit(o, 'en', '<meta property="og:url" content="https://dujeongil-galaxy.github.io/one-crab-note/en/">', '<meta property="og:url" content="https://dujeongil-galaxy.github.io/one-crab-note/">'));
 inject('ja og:locale wrong', o => edit(o, 'ja', '<meta property="og:locale" content="ja_JP">', '<meta property="og:locale" content="zh_CN">'));
-inject('ko title wrong', o => edit(o, 'ko', '<title>냄비에 들어가기 전 · 통증에 관한 관찰 노트</title>', '<title>错误标题</title>'));
+inject('ko title wrong', o => edit(o, 'ko', '<title>게에게 통각이 있을까? 냄비에 들어가기 전 · 갑각류 통증 관찰 노트</title>', '<title>错误标题</title>'));
 inject('en description wrong', o => edit(o, 'en', '<meta name="description" content="Do crabs feel pain?', '<meta name="description" content="WRONG '));
 inject('ja JSON-LD removed', o => { o.pages.ja = o.pages.ja.replace(/<script type="application\/ld\+json" data-site-ld>[\s\S]*?<\/script>/, ''); });
 inject('ko JSON-LD language wrong', o => edit(o, 'ko', '"inLanguage":"ko"', '"inLanguage":"zh-CN"'));
-inject('en JSON-LD keywords wrong', o => edit(o, 'en', '"keywords":"crab pain,nociception,humane slaughter,empathy,crustacean sentience"', '"keywords":"螃蟹,痛觉"'));
+inject('en JSON-LD keywords wrong', o => edit(o, 'en', '"keywords":"do crabs feel pain,crab pain,nociception,humane slaughter,empathy,crustacean sentience"', '"keywords":"螃蟹,痛觉"'));
 inject('en runtime init language wrong', o => edit(o, 'en', "applyLang('en')", "applyLang('zh')"));
 inject('ja lang link path wrong', o => edit(o, 'ja', 'data-lang-link="ko" href="../ko/"', 'data-lang-link="ko" href="./ko/"'));
 inject('ko current mark removed', o => edit(o, 'ko', 'data-lang-link="ko" href="../ko/" lang="ko" class="on" aria-current="page"', 'data-lang-link="ko" href="../ko/" lang="ko"'));
 inject('zh favicon removed', o => edit(o, 'zh', '<link rel="icon" href="favicon.svg" type="image/svg+xml">', ''));
-inject('en sitemap link removed', o => edit(o, 'en', '<link rel="sitemap" type="application/xml" href="https://dujeongil-galaxy.github.io/pangxie-note/sitemap.xml">', ''));
+inject('en sitemap link removed', o => edit(o, 'en', '<link rel="sitemap" type="application/xml" href="https://dujeongil-galaxy.github.io/one-crab-note/sitemap.xml">', ''));
 inject('webp source removed', o => edit(o, 'en', '<source type="image/webp" srcset="../assets/crab-ink.webp">', ''));
 inject('webp source path wrong', o => edit(o, 'ja', 'srcset="../assets/crab-crop.webp"', 'srcset="assets/crab-crop.webp"'));
 inject('png fallback removed', o => edit(o, 'ko', '<img src="../assets/crab-ink.png"', '<img src="../assets/missing.png"'));
@@ -238,9 +265,18 @@ inject('hold button removed', o => edit(o, 'ko', 'id="holdBtn"', 'id="holdBtnX"'
 inject('localStorage introduced', o => edit(o, 'en', '/* ============ i18n ============ */', "localStorage.setItem('x','y');\n/* ============ i18n ============ */"));
 inject('external script introduced', o => edit(o, 'zh', '/* ============ i18n ============ */', '<script src="https://cdn.example.com/x.js"></script>\n/* ============ i18n ============ */'));
 inject('runtime hold key removed', o => editAll(o, 'I18N[curLang].hold_hold', 'I18N[curLang].hold_cap'));
-inject('sitemap url removed', o => { o.sitemap = o.sitemap.replace('<loc>https://dujeongil-galaxy.github.io/pangxie-note/ko/</loc>', ''); });
-inject('sitemap x-default removed', o => { o.sitemap = o.sitemap.replace('hreflang="x-default" href="https://dujeongil-galaxy.github.io/pangxie-note/"/>', ''); });
-inject('robots sitemap removed', o => { o.robots = o.robots.replace('Sitemap: https://dujeongil-galaxy.github.io/pangxie-note/sitemap.xml', ''); });
+inject('sitemap url removed', o => { o.sitemap = o.sitemap.replace('<loc>https://dujeongil-galaxy.github.io/one-crab-note/ko/</loc>', ''); });
+inject('sitemap x-default removed', o => { o.sitemap = o.sitemap.replace('hreflang="x-default" href="https://dujeongil-galaxy.github.io/one-crab-note/"/>', ''); });
+inject('robots sitemap removed', o => { o.robots = o.robots.replace('Sitemap: https://dujeongil-galaxy.github.io/one-crab-note/sitemap.xml', ''); });
+
+/* SEO headline / slug regressions */
+inject('zh title reverted to imageless slug', o => edit(o, 'zh', '<title>螃蟹有痛觉吗？在它入锅之前 · 甲壳类疼痛观察笔记</title>', '<title>在它入锅之前 · pangxie-note</title>'));
+inject('en title lost search question', o => edit(o, 'en', '<title>Do Crabs Feel Pain? Before It Goes Into the Pot · Notes on Crustacean Pain</title>', '<title>Before the pot · notes</title>'));
+inject('ja og:title removed', o => edit(o, 'ja', '<meta property="og:title" content="カニに痛覚はあるのか？鍋に入れる前に">', ''));
+inject('ko twitter:title desynced from og', o => edit(o, 'ko', '<meta name="twitter:title" content="게에게 통각이 있을까? 냄비에 들어가기 전">', '<meta name="twitter:title" content="旧标题">'));
+inject('old pinyin slug back in canonical', o => edit(o, 'zh', '<link rel="canonical" href="https://dujeongil-galaxy.github.io/one-crab-note/">', '<link rel="canonical" href="https://dujeongil-galaxy.github.io/pangxie-note/">'));
+inject('old pinyin slug back in sitemap', o => { o.sitemap = o.sitemap.replace('https://dujeongil-galaxy.github.io/one-crab-note/', 'https://dujeongil-galaxy.github.io/pangxie-note/'); });
+inject('ld headline lost question', o => edit(o, 'zh', '"headline":"螃蟹有痛觉吗？在它入锅之前', '"headline":"在它入锅之前'));
 
 console.log('SELF-TEST ' + caught + '/' + (caught + missed.length) + (missed.length ? '  MISSED: ' + missed.join(', ') : ' all injected faults detected'));
 if (missed.length) process.exit(1);

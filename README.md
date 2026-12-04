@@ -1,17 +1,19 @@
-# 在它入锅之前 · pangxie-note
+# 螃蟹有痛觉吗？在它入锅之前
 
-> 一条 38 秒的抖音分享，和三个我们不太愿意面对的问题：它到底有没有痛觉？能不能死得快一点？共情到底是奖赏还是惩罚。
+> 四语静态观察笔记：甲壳类到底会不会疼，人道杀蟹是否可能，共情是奖赏还是惩罚。源起于一条 38 秒的抖音分享。
 
 一份关于甲壳类动物疼痛的观察笔记，四语静态站点。不是科普定论，也不是劝人吃素——只是把厨房噪音盖住的那件事，重新放回耳朵里。
+
+标题与描述把「螃蟹有痛觉吗」这类搜索问句前置，意象标题退为后缀；四语各有独立 `og:title` / `twitter:title` 与关键词，便于搜索引擎收录。
 
 ## 四语入口
 
 | 语言 | 地址 |
 | --- | --- |
-| 中文（唯一源文案） | https://dujeongil-galaxy.github.io/pangxie-note/ |
-| English | https://dujeongil-galaxy.github.io/pangxie-note/en/ |
-| 日本語 | https://dujeongil-galaxy.github.io/pangxie-note/ja/ |
-| 한국어 | https://dujeongil-galaxy.github.io/pangxie-note/ko/ |
+| 中文（唯一源文案） | https://dujeongil-galaxy.github.io/one-crab-note/ |
+| English | https://dujeongil-galaxy.github.io/one-crab-note/en/ |
+| 日本語 | https://dujeongil-galaxy.github.io/one-crab-note/ja/ |
+| 한국어 | https://dujeongil-galaxy.github.io/one-crab-note/ko/ |
 
 每页都是**完整翻译后的独立 HTML**，关掉 JavaScript 也能读；各有 `canonical`、`og:*`、四语 `hreflang`、本地化 JSON-LD，`sitemap.xml` 声明四语，`robots.txt` 指向它。
 

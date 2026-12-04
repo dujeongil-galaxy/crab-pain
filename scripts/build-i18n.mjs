@@ -14,7 +14,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://dujeongil-galaxy.github.io/pangxie-note/';
+const SITE = 'https://dujeongil-galaxy.github.io/one-crab-note/';
 const LANGS = ['en', 'ja', 'ko'];
 const HTML_LANG = { zh: 'zh-Hans', en: 'en', ja: 'ja', ko: 'ko' };
 const OG_LOCALE = { en: 'en_US', ja: 'ja_JP', ko: 'ko_KR' };
@@ -83,7 +83,7 @@ function rewriteLangLinks(html, lang, generated) {
 
 for (const lang of LANGS) {
   const dict = I18N[lang];
-  if (!dict || !dict._ld || !dict._title || !dict._desc) throw new Error('missing dictionary meta for ' + lang);
+  if (!dict || !dict._ld || !dict._title || !dict._desc || !dict._og) throw new Error('missing dictionary meta for ' + lang);
   const pageUrl = SITE + lang + '/';
   const ld = {
     '@context': 'https://schema.org',
@@ -104,6 +104,10 @@ for (const lang of LANGS) {
   out = out.replace(/<body data-lang="[^"]*">/, '<body data-lang="' + lang + '">');
   out = out.replace(/(<title>)[^<]*(<\/title>)/, '$1' + escAttr(dict._title) + '$2');
   out = out.replace(/(<meta name="description" content=")[^"]*(")/, '$1' + escAttr(dict._desc) + '$2');
+  out = out.replace(/(<meta property="og:title" content=")[^"]*(")/, '$1' + escAttr(dict._og) + '$2');
+  out = out.replace(/(<meta name="twitter:title" content=")[^"]*(")/, '$1' + escAttr(dict._og) + '$2');
+  out = out.replace(/(<meta property="og:description" content=")[^"]*(")/, '$1' + escAttr(dict._desc) + '$2');
+  out = out.replace(/(<meta name="twitter:description" content=")[^"]*(")/, '$1' + escAttr(dict._desc) + '$2');
   out = out.replace(/(<meta property="og:locale" content=")[^"]*(")/, '$1' + OG_LOCALE[lang] + '$2');
   out = out.replace(/(<link rel="canonical" href=")[^"]*(")/, '$1' + pageUrl + '$2');
   out = out.replace(/(<meta property="og:url" content=")[^"]*(")/, '$1' + pageUrl + '$2');
