@@ -1,3 +1,9 @@
+## 2026-12-06 · 顶栏新增「源码」按钮
+
+- 四语页顶栏加 `Source / ソース / 소스` 按钮，统一指向 `https://github.com/dujeongil-galaxy/crab-pain`，不指向上游仓库。
+- 四语词典 `src_label` 同步补齐，生成页重建；校验新增按钮 href 与可见文案断言，故障注入 49/49 全判红。
+- 真浏览器 1440×900 截图验收：按钮在顶栏可见、当前语言高亮正常、布局无溢出。
+
 ## 2026-12-04 · 二次改名 `crab-pain`（SEO 优化）
 
 - 站长质疑 `one-crab-note` 不适合 SEO，选定 `crab-pain`：Pages 后缀 `/crab-pain/`，仓库 `dujeongil-galaxy/crab-pain`（GitHub API PATCH，旧名 301 重定向）。

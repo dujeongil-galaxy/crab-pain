@@ -26,7 +26,8 @@ const KEYWORDS = {
   ko: '게에게 통각이 있을까,게 통각,침해수용,인간적인 도축,공감,갑각류 감각'
 };
 const IMAGES = ['crab-ink', 'crab-crop'];
-const HOOKS = ['id="bar"', 'class="hotspot pulse" data-k="a"', 'class="hotspot pulse" data-k="b"',
+const SOURCE_LABEL = { zh: '源码', en: 'Source', ja: 'ソース', ko: '소스' };
+const HOOKS = ['id="bar"', 'href="https://github.com/dujeongil-galaxy/crab-pain"', 'class="hotspot pulse" data-k="a"', 'class="hotspot pulse" data-k="b"',
   'class="hs-chip" data-k="a"', 'class="hs-chip" data-k="b"', 'id="crabStage"', 'id="nervePanel"',
   'id="voteBox"', 'id="rv-reward"', 'id="rv-punish"', 'id="holdBtn"', 'id="holdCap"', 'id="holdResult"'];
 
@@ -65,6 +66,7 @@ function verify(input) {
     ok('dict.ld keywords ' + lang, !!d._ld && d._ld.keywords === KEYWORDS[lang]);
     ok('dict.ld url ' + lang, !!d._ld && d._ld.url === SITE + (lang === 'zh' ? '' : lang + '/'));
   }
+  for (const lang of ALL) ok('src label ' + lang, !!dict[lang] && dict[lang].src_label === SOURCE_LABEL[lang]);
   const contentKeys = Object.keys(dict.zh || {}).filter(k => !k.startsWith('_'));
   for (const lang of ALL) {
     const d = dict[lang] || {};
@@ -154,6 +156,7 @@ function verify(input) {
 
     /* interactive hooks + no storage / no external dependencies */
     for (const hook of HOOKS) ok(lang + ' hook ' + hook, html.includes(hook));
+    ok(lang + ' source label visible', html.includes('data-i18n="src_label">' + SOURCE_LABEL[lang] + '</a>'));
     ok(lang + ' no localStorage', !html.includes('localStorage'));
     ok(lang + ' no script src', !/<script[^>]+src=/.test(html));
     ok(lang + ' runtime hold key', html.includes('I18N[curLang].hold_hold'));
@@ -268,6 +271,8 @@ inject('decoding removed', o => editAll(o, ' decoding="async"', ''));
 inject('hotspot a removed', o => edit(o, 'zh', 'data-k="a" style="left:52%;top:32.5%"', 'data-x="a" style="left:52%;top:32.5%"'));
 inject('vote box removed', o => edit(o, 'ja', 'id="voteBox"', 'id="voteBoxX"'));
 inject('hold button removed', o => edit(o, 'ko', 'id="holdBtn"', 'id="holdBtnX"'));
+inject('source button removed', o => editAll(o, 'href="https://github.com/dujeongil-galaxy/crab-pain"', 'href="https://example.com/"'));
+inject('source label desynced', o => edit(o, 'ko', 'data-i18n="src_label">소스</a>', 'data-i18n="src_label">源码</a>'));
 inject('localStorage introduced', o => edit(o, 'en', '/* ============ i18n ============ */', "localStorage.setItem('x','y');\n/* ============ i18n ============ */"));
 inject('external script introduced', o => edit(o, 'zh', '/* ============ i18n ============ */', '<script src="https://cdn.example.com/x.js"></script>\n/* ============ i18n ============ */'));
 inject('runtime hold key removed', o => editAll(o, 'I18N[curLang].hold_hold', 'I18N[curLang].hold_cap'));

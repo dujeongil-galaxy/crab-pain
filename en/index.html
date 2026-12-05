@@ -87,6 +87,10 @@ header .h-left{letter-spacing:.16em;text-transform:none;}
 }
 .lang button:hover{color:var(--ink-soft);}
 .lang button.on{color:var(--crab);border-bottom-color:var(--crab);}
+.src-btn{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-family:var(--sans);
+  font-size:11px;letter-spacing:.1em;color:var(--ink-soft);padding:5px 9px;border:1px solid var(--rule);
+  border-radius:999px;transition:.25s;text-transform:none}
+.src-btn:hover{color:var(--crab);border-color:var(--crab);}
 main{max-width:1180px;margin:0 auto;padding:0 42px;}
 .narrow{max-width:680px;margin:0 auto;}
 section{padding:92px 0;border-bottom:1px solid var(--rule);position:relative;}
@@ -287,6 +291,7 @@ html[lang="ja"] .quote-card blockquote,html[lang="ko"] .quote-card blockquote{li
   <span class="h-left" data-i18n="h_left">Field notes · on pain</span>
   <div class="h-right">
     <span class="h-note" data-i18n="h_note">A NOTE ON EMPATHY — NO.02</span>
+    <a class="src-btn" href="https://github.com/dujeongil-galaxy/crab-pain" target="_blank" rel="noopener" data-i18n="src_label">Source</a>
     <nav class="lang" aria-label="Language / 语言">
         <a data-lang-link="zh" href="../" lang="zh">中文</a>
         <a data-lang-link="en" href="../en/" lang="en" class="on" aria-current="page">EN</a>
@@ -499,6 +504,7 @@ zh:{
   _ld:{inLanguage:'zh-CN',url:'https://dujeongil-galaxy.github.io/crab-pain/',keywords:'螃蟹有痛觉吗,螃蟹,痛觉,伤害感受,甲壳类,人道屠宰,共情',headline:'螃蟹有痛觉吗？在它入锅之前 · 甲壳类疼痛观察笔记',description:'螃蟹有痛觉吗？一条 38 秒抖音分享，引出人道杀蟹、伤害感受与共情的三个问题。'},
   h_left:'观察笔记 · 关于疼痛',
   h_note:'A NOTE ON EMPATHY — NO.02',
+  src_label:'源码',
   hero_alt:'手绘螃蟹线稿',
   diagram_alt:'螃蟹的两个神经中枢示意图',
   foot_title:'来源与说明',
@@ -583,6 +589,7 @@ en:{
   _ld:{inLanguage:'en',url:'https://dujeongil-galaxy.github.io/crab-pain/en/',keywords:'do crabs feel pain,crab pain,nociception,humane slaughter,empathy,crustacean sentience',headline:'Do Crabs Feel Pain? Before It Goes Into the Pot · Notes on Crustacean Pain',description:'Do crabs feel pain? A 38-second Douyin clip on humane slaughter, and three questions about empathy we would rather avoid.'},
   h_left:'Field notes · on pain',
   h_note:'A NOTE ON EMPATHY — NO.02',
+  src_label:'Source',
   hero_alt:'Hand-drawn crab line art',
   diagram_alt:'Diagram of the crab’s two nerve centres',
   foot_title:'Sources & Notes',
@@ -667,6 +674,7 @@ ja:{
   _ld:{inLanguage:'ja',url:'https://dujeongil-galaxy.github.io/crab-pain/ja/',keywords:'カニに痛覚はあるのか,カニ 痛覚,侵害受容,人道的な殺し方,共感,甲殻類',headline:'カニに痛覚はあるのか？鍋に入れる前に · 甲殻類の痛み観察ノート',description:'カニに痛覚はあるのか。38 秒の抖音動画から、人道的な殺し方、侵害受容、共感という三つの問いが浮かぶ。'},
   h_left:'観察ノート · 痛みについて',
   h_note:'A NOTE ON EMPATHY — NO.02',
+  src_label:'ソース',
   hero_alt:'カニの手描き線画',
   diagram_alt:'カニの二つの神経中枢の図解',
   foot_title:'出典と注記',
@@ -751,6 +759,7 @@ ko:{
   _ld:{inLanguage:'ko',url:'https://dujeongil-galaxy.github.io/crab-pain/ko/',keywords:'게에게 통각이 있을까,게 통각,침해수용,인간적인 도축,공감,갑각류 감각',headline:'게에게 통각이 있을까? 냄비에 들어가기 전 · 갑각류 통증 관찰 노트',description:'게에게 통각이 있을까. 38초 더우인 영상에서 시작된 인간적인 도축, 침해수용, 공감에 관한 세 가지 질문.'},
   h_left:'관찰 노트 · 통증에 대하여',
   h_note:'A NOTE ON EMPATHY — NO.02',
+  src_label:'소스',
   hero_alt:'게의 손그림 선화',
   diagram_alt:'게의 두 신경 중추 도해',
   foot_title:'출처와 설명',
@@ -968,7 +977,7 @@ btn.addEventListener('touchend', stop);
 
 <!-- 友情链接（2026-12-05：所有自有站点互挂；qpet 游戏页与根域名不挂） -->
 <section id="friend-links" style="max-width:760px;margin:32px auto 16px;padding:16px 18px;border:1px solid #e2e8f0;border-radius:12px;font-size:13px;line-height:1.9;color:#64748b">
-  <div style="font-weight:600;color:#334155;margin-bottom:8px">Friend links</div>
+  <div style="font-weight:600;color:#334155;margin-bottom:8px">友情链接</div>
 <ul style="list-style:none;margin:0;padding:0;line-height:1.9">
   <li style="margin:8px 0"><a href="https://dujeongil-galaxy.github.io/shuangxiugou/" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;font-weight:500">双休购 ShuangxiuGo</a> <span style="color:#94a3b8">—— 各行业双休公司名录与品牌评级</span></li>
   <li style="margin:8px 0"><a href="https://dujeongil-galaxy.github.io/putian-hospital-list/" target="_blank" rel="noopener" style="color:#059669;text-decoration:none;font-weight:500">莆田系医院名单查询</a> <span style="color:#94a3b8">—— 公开数据整理的莆田系医院名单</span></li>
