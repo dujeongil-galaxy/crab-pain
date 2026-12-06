@@ -69,9 +69,3 @@ python -m http.server 8000
 ## 记账
 
 改动与提交号见 [CHANGELOG.md](./CHANGELOG.md)，踩坑见 [PITFALLS.md](./PITFALLS.md)。当前工作区基于 `8c498d5` 完善工程化，尚未提交、未推送。
-
----
-
-## Links
-
-- [Tunnel Fire Escape Sim](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/) — a 90-second survival decision game: escaping a burning coach inside a tunnel. 43 nodes, 16 endings, built in Chinese, English, Korean and Japanese.
