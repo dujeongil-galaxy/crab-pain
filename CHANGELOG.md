@@ -1,3 +1,10 @@
+# CHANGELOG
+
+## 2026-12-06 · 友链卡片网格（153d6a6）
+
+- 友链从单列列表改为三列自适应卡片网格（圆角、边框、悬停反馈），链接与文案不变。
+- 新增 `scripts/verify-friend-cards.mjs`：校验卡片结构与安全外链属性，并注入故障确认判红。
+
 ## 2026-12-06 · 顶栏新增「源码」按钮
 
 - 四语页顶栏加 `Source / ソース / 소스` 按钮，统一指向 `https://github.com/dujeongil-galaxy/crab-pain`，不指向上游仓库。
