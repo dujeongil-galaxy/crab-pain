@@ -271,7 +271,9 @@ inject('decoding removed', o => editAll(o, ' decoding="async"', ''));
 inject('hotspot a removed', o => edit(o, 'zh', 'data-k="a" style="left:52%;top:32.5%"', 'data-x="a" style="left:52%;top:32.5%"'));
 inject('vote box removed', o => edit(o, 'ja', 'id="voteBox"', 'id="voteBoxX"'));
 inject('hold button removed', o => edit(o, 'ko', 'id="holdBtn"', 'id="holdBtnX"'));
-inject('source button removed', o => editAll(o, 'href="https://github.com/dujeongil-galaxy/crab-pain"', 'href="https://example.com/"'));
+/* 站长 2026-12-10：页脚卡片区也加了源码按钮，每页出现两处仓库 href；
+   故障注入必须替换全部，否则残留的第二处让 HOOKS 仍通过、自测假绿。 */
+inject('source button removed', o => { for (const l of ALL) o.pages[l] = o.pages[l].split('href="https://github.com/dujeongil-galaxy/crab-pain"').join('href="https://example.com/"'); });
 inject('source label desynced', o => edit(o, 'ko', 'data-i18n="src_label">소스</a>', 'data-i18n="src_label">源码</a>'));
 inject('localStorage introduced', o => edit(o, 'en', '/* ============ i18n ============ */', "localStorage.setItem('x','y');\n/* ============ i18n ============ */"));
 inject('external script introduced', o => edit(o, 'zh', '/* ============ i18n ============ */', '<script src="https://cdn.example.com/x.js"></script>\n/* ============ i18n ============ */'));
