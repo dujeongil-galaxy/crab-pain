@@ -6,6 +6,8 @@
 
 # Do Crabs Feel Pain? Before It Goes Into the Pot
 
+> 本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.
+
 > Four-language static observation notes: whether crustaceans actually feel pain, whether humane crab killing is possible, and whether empathy is a reward or a punishment. It started with a 38-second Douyin share.
 
 A set of observation notes about pain in crustaceans, as a four-language static site. Not a definitive popular-science conclusion, nor an exhortation to go vegan — just putting back into earshot the thing that the kitchen noise was covering up.
