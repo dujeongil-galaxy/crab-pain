@@ -1,3 +1,8 @@
+## 2026-12-25 · db4f5a7 · 恢复友链四语 data-i18n 键位与译文
+
+- 8cfee1b 的根站友链同步曾剥掉本页 #friend-links 内 7 处 data-i18n（标题、源码按钮、导航标签、4 个分类名），en/ja/ko 友链区退回中文，且 verify-i18n.mjs 校验不过。
+- 恢复 11 处 data-i18n 并补齐四语静态译文（含 4 个 h4 分类标题的 span 包裹）；根站 friendlinks.json 同步登记 crab-pain 的 i18nProfiles（inline:I18N），以后自动同步不会再剥键位（根站 6919756）。
+- 全套校验通过（verify-i18n 49/49、friendlinks、friend-cards 4 pages、readme-i18n）。
 ## 2026-12-15 · 1fdcd55 · 友链区套用根仓库分类模板
 
 - 站长统一模板：把本站友链区从旧平铺网格换成根仓库的四分类卡片模板——教程·工具·理财 / 安全·维权·应急 / 社会事件·公共议题 / 数据·观察·随笔，左侧 sticky 分类导航（手机端横排），组内按加入时间从旧到新。

@@ -44,3 +44,9 @@
 Pages 项目站 URL 的 `/xxx/` 就是仓库名，只能通过改仓库名实现，改 CNAME 无效。改名后 `https://dujeongil-galaxy.github.io/旧名/` 直接 404（GitHub 仓库页会重定向，但 Pages 不会），所以必须同时把代码里所有写死的域名/ canonical / sitemap / hreflang / og:url 全量替换，否则新站元数据仍指向旧地址，SEO 白做。
 
 **机器强制**：校验断言所有页面与 sitemap/robots/README/构建脚本里旧 slug 清零，并加 7 组「旧拼音域名回潮」注入；本地 remote 也要 `git remote set-url` 同步，否则推送失败。
+
+## 9. 根站友链同步剥掉四语 data-i18n 后，只补属性还不够：静态译文也要同步写回
+
+- **现象**：8cfee1b 同步根站真源时把 #friend-links 内 7 处 data-i18n（fl_head / fl_src / fl_nav_label / 4 个 fl_cat_*）剥掉；恢复属性后 verify-i18n.mjs 仍报 en/ja/ko 分类文案不一致，因为带 data-i18n 的节点静态文本必须等于对应语言字典值。
+- **规则**：按根站 friendlinks.json 的 i18nProfiles 渲染四语友链区块并写回（en/ja/ko 静态页写对应译文，zh 写真源中文），不能只加属性。同时在根站 i18nProfiles 登记本站 profile（dict: inline:I18N），让后续同步产出与页面逐字一致（patchHtml 判 unchanged）。
+- **联动**：根站 6919756 扩展了内联字典与扁平字典兼容；why-i-like-korea PITFALLS §176 有同源记录。
