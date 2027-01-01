@@ -74,3 +74,15 @@ python -m http.server 8000
 ## 変更の記録
 
 変更とコミット番号は [CHANGELOG.md](./CHANGELOG.md) を、陥った罠は [PITFALLS.md](./PITFALLS.md) を参照。現在の作業ツリーは `8c498d5` を基にエンジニアリングを整えたもので、まだコミットも push もされていない。
+
+## 推荐
+
+VPN机场推荐：
+
+https://47.112.97.173:8000/register?aff=v17mHNYv
+
+备用线路：
+
+https://43.129.78.33:8000/register?aff=v17mHNYv · https://74.82.196.10:8000/register?aff=v17mHNYv
+
+点击[这里](https://github.com/dujeongil-galaxy)关注我的其他项目

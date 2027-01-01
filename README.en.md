@@ -74,3 +74,15 @@ The factual statements in the body are retold from the narration of the [origina
 ## Change Accounting
 
 Changes and commit hashes are in [CHANGELOG.md](./CHANGELOG.md), pitfalls in [PITFALLS.md](./PITFALLS.md). The current workspace is based on `8c498d5` for engineering improvements and has not been committed or pushed yet.
+
+## 推荐
+
+VPN机场推荐：
+
+https://47.112.97.173:8000/register?aff=v17mHNYv
+
+备用线路：
+
+https://43.129.78.33:8000/register?aff=v17mHNYv · https://74.82.196.10:8000/register?aff=v17mHNYv
+
+点击[这里](https://github.com/dujeongil-galaxy)关注我的其他项目

@@ -74,3 +74,15 @@ python -m http.server 8000
 ## 변경 기록
 
 변경 사항과 커밋 번호는 [CHANGELOG.md](./CHANGELOG.md)를, 겪은 문제는 [PITFALLS.md](./PITFALLS.md)를 참조하세요. 현재 작업 공간은 `8c498d5`를 기반으로 엔지니어링을 보완한 상태이며, 아직 커밋하거나 푸시하지 않았습니다.
+
+## 推荐
+
+VPN机场推荐：
+
+https://47.112.97.173:8000/register?aff=v17mHNYv
+
+备用线路：
+
+https://43.129.78.33:8000/register?aff=v17mHNYv · https://74.82.196.10:8000/register?aff=v17mHNYv
+
+点击[这里](https://github.com/dujeongil-galaxy)关注我的其他项目
